@@ -1,2 +1,5 @@
 papers/
 .DS_Store
+# CVs are private source material, never publish them
+cv_*.pdf
+CV_*.pdf

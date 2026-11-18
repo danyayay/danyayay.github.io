@@ -19,13 +19,26 @@ There are no lint, test, or CI commands.
 
 ## Architecture
 
-The site is a single HTML page (`index.html`) with all sections rendered inline. Content is structured into four visible sections plus an Easter egg:
+The site is a single HTML page (`index.html`) with all sections rendered inline:
 
-1. **Navigation** — fixed header with responsive hamburger menu (JS-driven toggle)
-2. **Hero/About** — bio, photo, contact links, research interest tags
-3. **Publications** — 2-column card grid; each card has a colored left-accent stripe, figure thumbnail, and collapsible abstract
-4. **Experience** — vertical timeline layout (timeline dots + connector line via CSS)
-5. **Duck Pond** — interactive canvas Easter egg at the bottom; ducks are spawned on click, physics-simulated (gravity, waypoint movement, collision), and a special animation fires when >180 ducks are active
+1. **Navigation** — fixed header with responsive hamburger menu (JS-driven toggle); desktop links live in `.nav-links`, mobile links in `.nav-mobile` (update both)
+2. **Hero/About** — bio paragraphs, photo (Lego avatar swaps to real photo on hover), and location (map pin, `.contact-loc`) + contact links under the photo (left-aligned to the photo's edge). Research interests are in the bio text; there is no News feed
+3. **Publications**: a plain list grouped by category like an academic CV (Working Papers → Journal Articles → Conference Papers → Workshop & Symposium Papers), each a `.subsection-title` + `.pub-list`. Each `.pub-item` = `.pub-item-title` (optional `.pub-tag-award` badge), `.pub-item-meta` (APA-style authors with own name in `<strong>`, then venue in `<em>`, year), and an optional `.pub-item-links` row. No figures here (visuals live in Projects). Under-review papers say only "Under review", never the target venue. The `.pub-card` CSS is legacy/unused
+4. **Projects** — `.project-grid` of `.project-card` links: just two cards, the Faroe planner (side project, `.pub-tag-side`) then the "Human–AV Interaction Study Explorer" (the H-AVI survey paper website). GazeX and EgoCross-VLM were removed on purpose and stay reachable only via their publication links. Thumbnails `figures/proj-*.jpg` are 800×450 (16:9) JPEGs: the paper's flow chart for H-AVI, a site screenshot for Faroe. Titles follow "Name: short descriptor" on one line. The sites' sources live in sibling folders under `../` (e.g. `../faroe-islands-planner.github.io`)
+5. **Education** — timeline (`.experience-list` / `.exp-item`); institution is the `h3` headline, degree + location in `.item-sub` (`.sub` / `.loc`), labeled rows in `.exp-details` (Thesis, Advisors, Group). No GPAs
+6. **Experience** — same timeline layout; non-degree roles only, kept short (PhD lives in Education, TA in Teaching)
+7. **Awards & Teaching** — `.subsection-title` blocks, each with an `.edu-list` of `.edu-item` rows (date | content)
+8. **Duck Pond** — interactive canvas Easter egg at the bottom; ducks are spawned on click, physics-simulated (gravity, waypoint movement, collision), and a special animation fires when >180 ducks are active
+
+Sections alternate backgrounds starting with `.section-alt` right after the hero (Publications, Education, Awards = alt; Projects, Experience = plain). The `.section-alt` border is what visually divides sections, so two plain sections must never be adjacent. Section headings are unnumbered (no `.section-label`).
+
+### Content principle
+
+Recruiters already have the CV, so the site should complement it rather than mirror it: favor things a PDF can't show (project websites, demos, figures, personality) and keep CV-style sections concise.
+
+### CVs are private
+
+`cv_*.pdf` files in this folder are private source material for site content and are gitignored. **Never link, commit, or publish a CV**, and never copy phone numbers, home addresses, or referee contacts onto the site.
 
 ### Key files
 
@@ -33,22 +46,26 @@ The site is a single HTML page (`index.html`) with all sections rendered inline.
 |------|---------|
 | `index.html` | Entire site — markup, inline `<style>` overrides, and all JavaScript |
 | `style.css` | All styles — CSS variables, layout, animations, responsive breakpoints |
-| `figures/` | Profile photo and publication figure images |
-| `CV_danya.pdf` | Linked CV document |
-| `.gitignore` | Ignores `papers/` directory and `.DS_Store` |
+| `figures/` | Profile photo, publication figures, and project thumbnails (`proj-*.jpg`) |
+| `cv_*.pdf` | Private CVs (gitignored, never publish) |
+| `.gitignore` | Ignores `papers/`, `.DS_Store`, and CV PDFs |
 
 ### Styling conventions
 
 - Color palette defined as CSS variables at `:root` in `style.css` — use these rather than hardcoded values
-- Each publication card has a unique gradient accent stripe applied via an inline `style` attribute on the `.pub-accent` element
+- **Type scale** is also in `:root`: `--fs-body`, `--fs-item` (all item headings), `--fs-sub`, `--fs-body-sm`, `--fs-meta`, `--fs-label`. Use these vars, not raw rem sizes, so sections stay consistent
+- Every entry in Education / Experience / Awards / Teaching follows one pattern: Playfair `h3` headline → `.item-sub` line (`.sub` = degree/organization in bold red Nunito, optional `.loc` in muted mono) → details/description. Inline links in the hero bio and inside `.exp-details` rows are deliberately quiet (text color + faint underline, red on hover) so the red `.sub` line stays the emphasis
+- Publication accent stripe colors come from `.pub-card:nth-child(n)::before` rules in `style.css` (by position, not per card)
 - Fonts loaded from Google Fonts: **Playfair Display** (headings), **Nunito** (body), **Space Mono** (metadata/labels)
 - Responsive breakpoints: 768px (tablet — hamburger nav, hero stacks) and 480px (mobile — font size reductions)
 - Scroll-reveal animations use `IntersectionObserver` in `index.html`
 
 ### Adding a publication
 
-1. Copy an existing `.pub-card` block in `index.html`
-2. Add the figure image to `figures/`
-3. Update the `.pub-accent` gradient to a new color scheme
-4. Update title, authors, venue, abstract, and links
-5. Publication cards appear in source order (newest first by convention)
+1. Copy an existing `.pub-item` into the right category's `.pub-list` in `index.html` (newest first)
+2. Update title, authors (APA style, `<strong>Li, D.</strong>`), venue, year, and links
+3. Verify titles against Crossref/arXiv; use the published title
+
+### Adding teaching, awards, or service entries
+
+Copy an `.edu-item` inside the relevant `.edu-list` under Awards & Teaching. For a new category (e.g. Academic Service, Grants), add an `<h3 class="subsection-title">` plus its own `.edu-list`, and update the section/nav title if needed.
