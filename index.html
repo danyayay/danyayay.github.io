@@ -8,7 +8,8 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
-    gtag('config', 'G-9Y1QGWK1E5');
+    // Add ?ga_debug to the URL to see events live in GA4 DebugView (and in the console)
+    gtag('config', 'G-9Y1QGWK1E5', /[?&]ga_debug\b/.test(location.search) ? { debug_mode: true } : {});
     </script>
 
     <meta charset="UTF-8">
@@ -105,17 +106,17 @@
 
             <h3 class="subsection-title">Working Papers</h3>
             <ul class="pub-list">
-                <li class="pub-item">
+                <li class="pub-item" data-paper="egocross-vlm">
                     <p class="pub-item-title">Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Su, X., Feng, Y., &amp; Krueger, R. <em>Under review</em>, 2026.</p>
                     <p class="pub-item-links"><a href="https://arxiv.org/abs/2606.09142" target="_blank">arXiv</a><a href="https://github.com/danyayay/EgoCross-VLM" target="_blank">Code</a><a href="https://egocross-vlm.github.io/" target="_blank">Project page</a></p>
                 </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="gazex">
                     <p class="pub-item-title">Eye Gaze-Informed and Context-Aware Pedestrian Trajectory Prediction in Shared Spaces with Automated Shuttles: A Virtual Reality Study</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Feng, Y., &amp; Krueger, R. <em>Under review</em>, 2026.</p>
                     <p class="pub-item-links"><a href="https://arxiv.org/abs/2603.19812" target="_blank">arXiv</a><a href="https://github.com/danyayay/GazeX" target="_blank">Code</a><a href="https://gazex-paper.github.io/" target="_blank">Project page</a></p>
                 </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="population-synthesis">
                     <p class="pub-item-title">Improving Fidelity and Diversity of Population Synthesis via Latent Generative Flow</p>
                     <p class="pub-item-meta">Lyu, C., Wu, H., <strong>Li, D.</strong>, Azevedo, C. M. L., Pereira, F. C., &amp; Antoniou, C. <em>Under review</em>, 2026.</p>
                 </li>
@@ -123,17 +124,17 @@
 
             <h3 class="subsection-title">Journal Articles</h3>
             <ul class="pub-list">
-                <li class="pub-item">
+                <li class="pub-item" data-paper="hvi-survey">
                     <p class="pub-item-title">Analyzing the Behaviors of Pedestrians and Cyclists in Interactions with Autonomous Systems Using Controlled Experiments: A Literature Review</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Mao, W., Pereira, F. C., Xiao, Y., Su, X., &amp; Krueger, R. <em>Transportation Research Part F: Traffic Psychology and Behaviour</em>, 114, 270&ndash;307, 2025.</p>
                     <p class="pub-item-links"><a href="https://doi.org/10.1016/j.trf.2025.05.031" target="_blank">Paper</a><a href="https://hvi-survey.github.io/" target="_blank">Interactive website</a></p>
                 </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="tworesnet-scirep">
                     <p class="pub-item-title">A Two-Level Resolution Neural Network with Enhanced Interpretability for Freeway Traffic Forecasting</p>
                     <p class="pub-item-meta">Kwak, S., <strong>Li, D.</strong>, &amp; Geroliminis, N. <em>Scientific Reports</em>, 14, 31624, 2024.</p>
                     <p class="pub-item-links"><a href="https://doi.org/10.1038/s41598-024-78148-1" target="_blank">Paper</a><a href="https://github.com/semink/TwoResNet" target="_blank">Code</a></p>
                 </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="cropland-map">
                     <p class="pub-item-title">Using Machine Learning to Generate an Open-Access Cropland Map from Satellite Images Time Series in the Indian Himalayan Region</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Gajardo, J., Volpi, M., &amp; Defraeye, T. <em>Remote Sensing Applications: Society and Environment</em>, 32, 101057, 2023.</p>
                     <p class="pub-item-links"><a href="https://doi.org/10.1016/j.rsase.2023.101057" target="_blank">Paper</a><a href="https://github.com/YourVirtualColdChainAssistant/MLsat-cropland-himachal" target="_blank">Code</a></p>
@@ -142,12 +143,12 @@
 
             <h3 class="subsection-title">Conference Papers</h3>
             <ul class="pub-list">
-                <li class="pub-item">
+                <li class="pub-item" data-paper="motion-style-transfer">
                     <p class="pub-item-title">Motion Style Transfer: Modular Low-Rank Adaptation for Deep Motion Forecasting</p>
                     <p class="pub-item-meta">Kothari, P., <strong>Li, D.</strong>, Liu, Y., &amp; Alahi, A. <em>Conference on Robot Learning (CoRL)</em>, 2022.</p>
                     <p class="pub-item-links"><a href="https://proceedings.mlr.press/v205/kothari23a/kothari23a.pdf" target="_blank">Paper</a><a href="https://github.com/vita-epfl/motion-style-transfer" target="_blank">Code</a></p>
                 </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="tworesnet-itsc">
                     <p class="pub-item-title">TwoResNet: Two-Level Resolution Neural Network for Traffic Forecasting on Freeway Networks</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>*, Kwak, S.*, &amp; Geroliminis, N. <em>IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>, 2022.</p>
                     <p class="pub-item-links"><a href="https://doi.org/10.1109/ITSC55140.2022.9922160" target="_blank">Paper</a><a href="https://github.com/semink/TwoResNet" target="_blank">Code</a></p>
@@ -156,17 +157,17 @@
 
             <h3 class="subsection-title">Workshop &amp; Symposium Papers</h3>
             <ul class="pub-list">
-                <li class="pub-item">
+                <li class="pub-item" data-paper="egocross-vlm">
                     <p class="pub-item-title">Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Su, X., Feng, Y., &amp; Krueger, R. <em>hEART 2026: 14th Symposium of the European Association for Research in Transportation</em>. <span class="pub-item-note">Extended abstract.</span></p>                </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="egocross-vlm">
                     <p class="pub-item-title">Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models <span class="pub-tag pub-tag-award">Best Paper Award</span></p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Su, X., Feng, Y., &amp; Krueger, R. <em>Workshop on Pedestrian Behavior Prediction, IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026. <span class="pub-item-note">Workshop version.</span></p>                </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="gazex">
                     <p class="pub-item-title">Eye Gaze-Informed and Context-Aware Pedestrian Trajectory Prediction in Shared Spaces with Automated Shuttles: A Virtual Reality Study</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Feng, Y., &amp; Krueger, R. <em>hEART 2025: 13th Symposium of the European Association for Research in Transportation</em>. <span class="pub-item-note">Extended abstract.</span></p>
                 </li>
-                <li class="pub-item">
+                <li class="pub-item" data-paper="hvi-survey">
                     <p class="pub-item-title">Analyzing the Behaviors of Pedestrians and Cyclists in Interactions with Autonomous Systems Using Controlled Experiments: A Literature Review</p>
                     <p class="pub-item-meta"><strong>Li, D.</strong>, Mao, W., Pereira, F. C., Xiao, Y., Su, X., &amp; Krueger, R. <em>hEART 2024: 12th Symposium of the European Association for Research in Transportation</em>. <span class="pub-item-note">Short version of the journal article.</span></p>
                 </li>
@@ -184,7 +185,7 @@
             <p class="section-subtitle">Interactive tools I have built, for research and for fun.</p>
 
             <div class="project-grid">
-                <a class="project-card" href="https://faroe-islands-planner.github.io/" target="_blank">
+                <a class="project-card" data-project="faroe-planner" href="https://faroe-islands-planner.github.io/" target="_blank">
                     <div class="project-thumb"><img src="figures/proj-faroe.jpg" alt="Faroe Islands public transport planner" loading="lazy"></div>
                     <div class="project-body">
                         <span class="pub-tag pub-tag-side">Side project</span>
@@ -194,7 +195,7 @@
                     </div>
                 </a>
 
-                <a class="project-card" href="https://hvi-survey.github.io/" target="_blank">
+                <a class="project-card" data-project="hvi-explorer" href="https://hvi-survey.github.io/" target="_blank">
                     <div class="project-thumb"><img src="figures/proj-hvi.jpg" alt="Flow chart of 99 studies by research focus, road user, interaction setup, scenario, study method, and modeling approach" loading="lazy"></div>
                     <div class="project-body">
                         <span class="pub-tag">Paper website</span>
@@ -450,6 +451,106 @@
             el.classList.add('reveal');
             observer.observe(el);
         });
+
+        // ===== Analytics: GA4 key events (event names + params listed in CLAUDE.md) =====
+        (function() {
+            const DEBUG = /[?&]ga_debug\b/.test(location.search);
+            function track(name, params) {
+                if (DEBUG) console.log('[ga]', name, params || {});
+                if (typeof gtag === 'function') gtag('event', name, params);
+            }
+            const slug = s => s.trim().toLowerCase().replace(/&/g, 'and')
+                .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 100);
+
+            function contactMethod(href) {
+                if (href.startsWith('mailto:')) return 'email';
+                if (href.includes('scholar.google')) return 'google_scholar';
+                if (href.includes('linkedin.com')) return 'linkedin';
+                if (href.includes('github.com')) return 'github';
+                return 'other';
+            }
+
+            // --- Link clicks: one delegated listener covers every outgoing link ---
+            function onLinkClick(e) {
+                if (e.type === 'auxclick' && e.button !== 1) return;   // middle-click opens a tab too
+                const a = e.target.closest('a[href]');
+                if (!a || a.getAttribute('href').startsWith('#')) return;
+                const link_url = a.href;
+                const pub = a.closest('.pub-item');
+
+                if (a.closest('.contact-links')) {
+                    track('contact_click', { method: contactMethod(a.getAttribute('href')), link_url });
+                } else if (pub) {
+                    const heading = pub.closest('.pub-list')?.previousElementSibling;
+                    track('publication_click', {
+                        paper: pub.dataset.paper || slug(pub.querySelector('.pub-item-title').textContent),
+                        link_type: slug(a.textContent),              // paper / arxiv / code / project_page / interactive_website
+                        pub_category: heading ? slug(heading.textContent) : 'other',
+                        link_url
+                    });
+                } else if (a.classList.contains('project-card')) {
+                    track('project_click', {
+                        project: a.dataset.project || slug(a.querySelector('h3').textContent),
+                        link_url
+                    });
+                } else {
+                    track('external_link_click', {
+                        link_text: a.textContent.trim().slice(0, 100),
+                        section: a.closest('section')?.id || 'other',
+                        link_url
+                    });
+                }
+            }
+            document.addEventListener('click', onLinkClick);
+            document.addEventListener('auxclick', onLinkClick);
+
+            // Many people copy the address instead of clicking mailto:
+            document.addEventListener('copy', () => {
+                if (String(window.getSelection()).includes('@')) track('contact_click', { method: 'email_copy' });
+            });
+
+            // --- Scroll depth milestones (bottom of viewport vs page height, like GA's own scroll event) ---
+            const marks = [25, 50, 75, 90];
+            let maxPct = 0;
+            window.addEventListener('scroll', () => {
+                const pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
+                maxPct = Math.max(maxPct, pct);
+                while (marks.length && maxPct >= marks[0]) track('scroll_depth', { percent_scrolled: marks.shift() });
+                checkReadComplete();
+            }, { passive: true });
+
+            // --- Read complete: reached 90% AND spent >= 30 s with the tab visible ---
+            let visibleSec = 0, readDone = false;
+            const readTimer = setInterval(() => {
+                if (!document.hidden) visibleSec++;
+                checkReadComplete();
+            }, 1000);
+            function checkReadComplete() {
+                if (readDone || maxPct < 90 || visibleSec < 30) return;
+                readDone = true;
+                clearInterval(readTimer);
+                track('read_complete');
+            }
+
+            // --- Section views: a section counts once it fills the screen (or is half visible) for 1 s ---
+            const dwell = {};
+            const secObs = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    const id = en.target.id;
+                    const inView = en.intersectionRatio >= 0.5 || en.intersectionRect.height >= window.innerHeight * 0.4;
+                    if (inView && !dwell[id]) {
+                        dwell[id] = setTimeout(() => {
+                            secObs.unobserve(en.target);
+                            track('section_view', { section: id });
+                        }, 1000);
+                    } else if (!inView && dwell[id]) {
+                        clearTimeout(dwell[id]);
+                        delete dwell[id];
+                    }
+                });
+            }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+            document.querySelectorAll('section[id]:not(#about)').forEach(s => secObs.observe(s));
+        })();
 
         // ===== Duck Pond =====
         (function() {

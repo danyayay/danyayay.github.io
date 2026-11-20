@@ -60,11 +60,28 @@ Recruiters already have the CV, so the site should complement it rather than mir
 - Responsive breakpoints: 768px (tablet — hamburger nav, hero stacks) and 480px (mobile — font size reductions)
 - Scroll-reveal animations use `IntersectionObserver` in `index.html`
 
+### Analytics (GA4)
+
+GA4 tag `G-9Y1QGWK1E5` is in `<head>`; custom events come from the "Analytics" block in the `index.html` script. Add `?ga_debug` to the URL to log events to the console and GA4 DebugView. One delegated click listener classifies every outgoing link by where it sits in the DOM, so new links are tracked automatically:
+
+| Event | Fires on | Params |
+|---|---|---|
+| `contact_click` | `.contact-links` links; copying the email | `method` (email, email_copy, google_scholar, linkedin, github) |
+| `publication_click` | links in `.pub-item-links` | `paper` (`data-paper`), `link_type` (from link text), `pub_category` (from the `.subsection-title`) |
+| `project_click` | `.project-card` | `project` (`data-project`) |
+| `external_link_click` | any other external link | `link_text`, `section` |
+| `scroll_depth` | 25/50/75/90% of page | `percent_scrolled` |
+| `read_complete` | reached 90% and 30 s with the tab visible | none |
+| `section_view` | a `section[id]` is on screen for 1 s | `section` |
+
+All events also send `link_url` where it applies. New project cards need a `data-project` ID.
+
 ### Adding a publication
 
 1. Copy an existing `.pub-item` into the right category's `.pub-list` in `index.html` (newest first)
 2. Update title, authors (APA style, `<strong>Li, D.</strong>`), venue, year, and links
-3. Verify titles against Crossref/arXiv; use the published title
+3. Set `data-paper` to a short kebab-case ID (reuse the same ID for other versions of the same work, e.g. workshop + journal); analytics reports clicks by it
+4. Verify titles against Crossref/arXiv; use the published title
 
 ### Adding teaching, awards, or service entries
 
