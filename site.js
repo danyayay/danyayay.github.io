@@ -7,7 +7,7 @@
     document.querySelectorAll('.mark .face').forEach(f => { const r = f.ownerSVGElement.getBoundingClientRect(), dx = e.clientX - (r.left + r.width * 0.65), dy = e.clientY - (r.top + r.height * 0.16), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60) * 1.5; f.style.transform = 'translate(' + (dx / d * k).toFixed(2) + 'px,' + (dy / d * k).toFixed(2) + 'px)'; });
   }, { passive: true });
 
-  const face = document.querySelector('.portrait'); face.addEventListener('click', () => face.setAttribute('aria-pressed', face.getAttribute('aria-pressed') !== 'true'));
+  const face = document.querySelector('.portrait'); face.addEventListener('click', e => { if (e.detail && matchMedia('(hover: hover)').matches) return; face.setAttribute('aria-pressed', face.getAttribute('aria-pressed') !== 'true'); });      // with a mouse, hovering shows the real photo; a tap or the Enter key swaps the two
 
   /* ---------- one gesture, one section ---------- */
   // The page is a stack of full screens. A wheel notch, a swipe on a trackpad or an arrow key glides to the next one. A section taller than the window scrolls freely until its end.
