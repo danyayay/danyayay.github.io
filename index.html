@@ -66,7 +66,7 @@
         <span class="gaze" aria-hidden="true" hidden></span>
         <div class="quiz" hidden><p></p><div><button type="button" value="cross">Cross</button><button type="button" value="yield">Yield</button></div></div>
         <nav class="line" aria-label="Stops on this page">
-          <a href="#top" aria-current="step"><span>Hi</span></a><a href="#town"><span>Town</span></a><a href="#eyes"><span>Eyes</span></a><a href="#quiz"><span>Quiz</span></a><a href="#jam"><span>Traffic</span></a><a href="#bike"><span>Bike</span></a><a href="#everyone"><span>Review</span></a><a href="#islands"><span>Islands</span></a><a href="#publications"><span>Library</span></a>
+          <a href="#top" aria-current="step"><span>Hi</span></a><a href="#town"><span>Town</span></a><a href="#eyes"><span>Path</span></a><a href="#quiz"><span>Quiz</span></a><a href="#jam"><span>Traffic</span></a><a href="#bike"><span>Bike</span></a><a href="#everyone"><span>Review</span></a><a href="#islands"><span>Islands</span></a><a href="#publications"><span>Library</span></a>
           <b class="rider" aria-hidden="true"><svg viewBox="-1 0 58 58"><use href="#duck"/></svg><time></time></b>
         </nav>
         <button type="button" class="snap" data-do="photo" aria-label="Take a photo of the scene"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M10 5l2-4h8l2 4h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#1c1612"/><circle cx="16" cy="14.5" r="6.5" fill="#fff"/><circle cx="16" cy="14.5" r="3.6" fill="#1d4ed8"/></svg></button>
@@ -86,12 +86,12 @@
 
         <section id="town" class="chapter panel" data-chapter="town">
           <h2>A small town to try my work in</h2>
-          <p>Every button is a toy version of one of my papers. Pick one, or keep scrolling and I’ll take you through them.</p>
+          <p>Every button is a toy version of one of my papers, except the ducks. Pick one, or keep scrolling and I’ll take you through them.</p>
           <div class="asks">
-            <button type="button" data-ask="cross" aria-pressed="false">Cross the square</button>
+            <button type="button" data-ask="cross" aria-pressed="false">Predict her path</button>
             <button type="button" data-ask="guess" aria-pressed="false">Cross or yield?</button>
             <button type="button" data-ask="wheels" aria-pressed="false">Get on a bike</button>
-            <button type="button" data-ask="jam" aria-pressed="false">Forecast the traffic</button>
+            <button type="button" data-ask="jam" aria-pressed="false">Forecast the speed</button>
             <button type="button" data-ask="crowd" aria-pressed="false">Sort 99 experiments</button>
             <button type="button" data-ask="ducks" aria-pressed="false">Let the ducks cross</button>
           </div>
@@ -119,7 +119,7 @@
         </section>
 
         <section id="eyes" class="chapter" data-chapter="cross">
-          <h2>Your eyes give you away</h2>
+          <h2>Where will she walk?</h2>
           <p>Before you step in front of a vehicle, you look at it. In our virtual reality study, 51 people crossed paths with self-driving shuttles while we tracked their steps, head and eyes. Adding gaze and traffic context cut the error in predicting where they end up by 8.47%.</p>
           <p>Some shuttles had a sign on the windscreen, called an eHMI: a green figure if it would stop, a red one if not. It changed little. How a shuttle moves may already say enough.</p>
           <p class="key"><span><i class="grey"></i> her steps only</span> <span><i class="blue"></i> steps and gaze</span></p>
@@ -138,8 +138,8 @@
         </section>
 
         <section id="quiz" class="chapter" data-chapter="guess">
-          <h2>Now look through hers</h2>
-          <p>You see two seconds of the street through a pedestrian’s eyes. Will she cross or yield in the next one? Three clips, three different streets. The blue ring is where she looks.</p>
+          <h2>Now look through her eyes</h2>
+          <p>You see two seconds of the street through a pedestrian’s eyes. Will she cross or yield in the next one? Three clips, three different situations. The blue ring is where she looks.</p>
           <p>We asked vision-language models the same question. One with 2 billion parameters, given gaze and motion too, was right 83.5% of the time, for people it had never seen.</p>
           <p class="award">Best Paper Award, Workshop on Pedestrian Behavior Prediction, ICRA 2026</p>
           <div class="do"><button type="button" data-ask="guess">Three more clips</button></div>
