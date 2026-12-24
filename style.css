@@ -4,15 +4,16 @@
 :root { color-scheme: light; --ink: #1c1612; --soft: #665d55; --rule: #e6e0d8; --yellow: #ffd970; --red: #c81e1e; --blue: #1d4ed8; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (min-width: 60.01rem) { html { font-size: clamp(81.25%, 1.86vh, 100%); } }      /* on a low window the text gets a little smaller, so that every section fits on one screen */
+@media (min-width: 60.01rem), (min-aspect-ratio: 11/10) { html { font-size: clamp(81.25%, 1.86vh, 100%); } }      /* on a low window the text gets a little smaller, so that every section fits on one screen */
 /* The page is a stack of full screens. With a mouse, trackpad or keyboard site.js glides from one to the next; on a tablet the browser snaps by itself; on a phone, where texts are longer than the screen, site.js only straightens the last bit. A section taller than the window still scrolls freely. */
-@media (min-width: 60.01rem) and (pointer: coarse) { html { scroll-snap-type: y mandatory; } .pitch, .chapter, .library, #background { scroll-snap-align: start; scroll-snap-stop: always; } .intro, footer { scroll-snap-align: end; } }
+@media (min-width: 56rem) and (min-height: 36rem) and (min-aspect-ratio: 11/10) and (pointer: coarse), (min-width: 60.01rem) and (min-height: 36rem) and (pointer: coarse) { html { scroll-snap-type: y mandatory; } .pitch, .chapter, .library, #background { scroll-snap-align: start; scroll-snap-stop: always; } .intro, footer { scroll-snap-align: end; } }
 body { background: #fff; color: var(--ink); font: 400 1.0625rem/1.6 Overpass, system-ui, sans-serif; }
-.wrap { width: min(100% - 2.5rem, 67rem); margin-inline: auto; }
+:root { --sides: max(2.5rem, 2 * env(safe-area-inset-left, 0px), 2 * env(safe-area-inset-right, 0px)); }      /* both margins together, wide enough for the notch of a phone held sideways */
+.wrap { width: min(100% - var(--sides), 67rem); margin-inline: auto; }
 section.wrap { padding-top: clamp(3.5rem, 8vw, 6rem); }
 a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { color: var(--red); text-decoration-color: currentColor; }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 img { display: block; width: 100%; height: auto; }
 h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
@@ -26,20 +27,20 @@ p { text-wrap: pretty; }
 /* The town, its chapters and the islands. town.js sets --sky, --fly (0 in town, 1 at the islands) and --stars while you scroll. */
 .play { --sky: #ffd970; --fly: 0; --stars: 0; position: relative; overflow-x: clip; background: var(--sky); transition: color .4s; }
 .play.dark { color: #fff; }
-.play .wrap { width: min(100% - 2.5rem, 86rem); }
+.play .wrap { width: min(100% - var(--sides), 86rem); }
 .top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: .25rem 2rem; padding-block: 1rem; font-weight: 640; }
 .top a { text-decoration: none; }
 .name { display: flex; align-items: center; gap: .65rem; font-size: 1.2rem; font-weight: 800; }
 .top nav { display: flex; gap: 1.4rem; padding: .5rem 1.1rem .35rem; border-radius: .55rem; background: #fff; color: var(--ink); }
 .mark { width: 2.75rem; height: auto; overflow: visible; }
 .mark .face { transition: transform .12s linear; }
-.hero { display: grid; grid-template: "pitch stage" auto "story stage" auto / 23.5rem minmax(0, 1fr); gap: 0 1rem; }
+.hero { display: grid; grid-template: "pitch stage" auto "story stage" auto / min(23.5rem, 46vw) minmax(0, 1fr); gap: 0 1rem; }
 .pitch { --air: clamp(0rem, 3vh, 3rem); grid-area: pitch; min-height: calc(23rem + var(--air)); padding: calc(4.6rem + var(--air)) 0 0; }
 .story { grid-area: story; position: relative; z-index: 2; overflow-anchor: none; }      /* texts that change length must not move the page */
 h1 { font-size: clamp(1.9rem, 2.75vw, 2.6rem); line-height: 1.04; }
 .pitch p { margin-top: .6rem; font-size: 1.35rem; font-weight: 640; line-height: 1.3; }
 .intro { min-height: calc(100svh - 23rem - clamp(0rem, 3vh, 3rem)); padding-block: 1rem 1.5rem; }      /* together with .pitch exactly one screen */ .intro p { margin-bottom: .85rem; } .intro .do { margin-top: .8rem; }
-.stage { grid-area: stage; align-self: start; position: sticky; top: 0; height: 100svh; min-height: 26rem; margin-right: calc((100vw - min(100vw - 2.5rem, 86rem)) / -2); overflow: clip; }
+.stage { grid-area: stage; align-self: start; position: sticky; top: 0; height: 100svh; min-height: min(26rem, 100svh); margin-right: calc((100vw - min(100vw - var(--sides), 86rem)) / -2); overflow: clip; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; mask: linear-gradient(90deg, #0000 var(--veil), #000 calc(var(--veil) + 3rem + var(--veil) * .8)); transition: --veil .8s; }
 .play[data-at="library"] .stage .town { --veil: 9rem; }      /* the paper list is wider than the other texts, so the town fades out further to the right */
 .stage .isles { opacity: clamp(0, (var(--fly) - .52) * 4, 1); visibility: hidden; mask-image: linear-gradient(90deg, #0000, #000 9rem); }
@@ -185,18 +186,23 @@ h1 { font-size: clamp(1.9rem, 2.75vw, 2.6rem); line-height: 1.04; }
 
 footer { margin-top: 3.5rem; padding-block: 1.4rem 2rem; border-top: 1px solid var(--rule); color: var(--soft); }
 
-@media (max-width: 60rem) {
+/* Text and town side by side as long as the window is wider than tall, also on a phone held sideways; otherwise the town on top and the text below. site.js and town.js use the same rule. */
+@media (max-width: 60rem) and (min-aspect-ratio: 11/10) {
+  .library { width: auto; } .play[data-at="library"] .stage .town { --veil: 0rem; } .pitch, .intro { min-height: 0; }
+  .line { height: min(23rem, 62%); right: 1.1rem; } .quiz { max-width: calc(100% - 7rem); font-size: 1rem; } .quiz button { min-width: 5.5rem; } .print { width: 8.5rem; }
+}
+@media (max-width: 60rem) and (max-aspect-ratio: 10999/10000) {
   .top { position: static; }
   .hero { display: block; }
   .pitch { min-height: 0; padding: 0 0 .7rem; }
-  .stage { z-index: 3; height: 48svh; min-height: 19rem; margin-inline: calc((100vw - min(100vw - 2.5rem, 86rem)) / -2); background: var(--sky); }
+  .stage { z-index: 3; height: 48svh; min-height: 19rem; margin-inline: calc((100vw - min(100vw - var(--sides), 86rem)) / -2); background: var(--sky); }
   .stage canvas, .lids { mask: linear-gradient(#000 calc(100% - 1.2rem), #0000); }
   .stage .isles, .clouds { mask: linear-gradient(#000 calc(100% - 1.2rem), #0000); }
   .story { padding-top: 1rem; }
   .intro { min-height: 0; padding-block: 0 5rem; }
   .library { width: auto; min-height: 88svh; scroll-margin-top: calc(max(48svh, 19rem) - 1rem); padding-block: 2.6rem 6rem; } .play[data-at="library"] .stage .town { --veil: 0rem; }
   .chapter, .panel { min-height: 88svh; align-content: start; scroll-margin-top: calc(max(48svh, 19rem) - 1.5rem); padding-block: 2.6rem 6rem; }
-  .quiz { bottom: 3.6rem; max-width: calc(100% - 1.5rem); font-size: 1rem; }
+  .quiz { bottom: 2.9rem; max-width: calc(100% - 1.5rem); padding: .5rem .7rem .45rem; font-size: .95rem; line-height: 1.35; } .quiz div { margin-top: .3rem; } .quiz button { min-width: 7rem; padding: .6rem 1rem .45rem; line-height: 1.3; }
   .play .tag, .marks span { font-size: .74rem; }
   .line { top: auto; bottom: .55rem; left: 1.4rem; right: 1.4rem; translate: none; height: auto; flex-direction: row; }
   .line::before { inset: 50% .5rem auto; width: auto; height: 4px; translate: 0 -50%; }

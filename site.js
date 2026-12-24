@@ -12,7 +12,7 @@
   /* ---------- one gesture, one section ---------- */
   // The page is a stack of full screens. A wheel notch, a swipe on a trackpad or an arrow key glides to the next one. A section taller than the window scrolls freely until its end.
   // Tablets don't need this, they snap with CSS (style.css). On phones the texts are longer than the screen, so there align() only lines up a heading that is already close to its place.
-  const roomy = matchMedia('(min-width: 60.01rem)'), finger = matchMedia('(pointer: coarse)'), paged = { get matches() { return roomy.matches && !finger.matches; } }, still = matchMedia('(prefers-reduced-motion: reduce)'), heads = [...document.querySelectorAll('[data-chapter]'), document.querySelector('#background')];
+  const roomy = matchMedia('(min-width: 60.01rem), (min-aspect-ratio: 11/10)'), finger = matchMedia('(pointer: coarse)'), paged = { get matches() { return roomy.matches && !finger.matches; } }, still = matchMedia('(prefers-reduced-motion: reduce)'), heads = [...document.querySelectorAll('[data-chapter]'), document.querySelector('#background')];
   let glide = 0, wheelAt = 0, wheelBy = 0, sum = 0, spent = false, was = scrollY, way = 1;      // spent: this gesture has done its work, and what is still coming is only momentum
   // The sections as [first, last] scroll positions; both are the same when a section fits the window.
   function screens() { const end = document.documentElement.scrollHeight - innerHeight, tops = heads.map((e, i) => i ? Math.min(end, Math.round(e.getBoundingClientRect().top + scrollY)) : 0); return tops.map((t, i) => { const last = i + 1 < tops.length ? tops[i + 1] - innerHeight : end; return [t, last - t > 20 ? last : t]; }); }
@@ -39,11 +39,18 @@
   // Whatever else moved the page (the scrollbar, a link, the Tab key, a new window size): finish on a full section.
   let touching = false; for (const [type, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false]]) addEventListener(type, () => { touching = on; }, { passive: true });
   function align() {
-    if (!roomy.matches) { if (glide || touching) return; for (const e of heads.slice(1, -1)) { const off = e.getBoundingClientRect().top - parseFloat(getComputedStyle(e).scrollMarginTop); if (Math.abs(off) > 1 && Math.abs(off) < 90) { go(Math.round(scrollY + off)); return; } } return; }
+    if (!roomy.matches || (finger.matches && innerHeight < 576)) { if (glide || touching) return; for (const e of heads.slice(1, -1)) { const off = e.getBoundingClientRect().top - parseFloat(getComputedStyle(e).scrollMarginTop); if (Math.abs(off) > 1 && Math.abs(off) < 90) { go(Math.round(scrollY + off)); return; } } return; }
     if (!paged.matches || glide) return; const s = screens(), y = scrollY, i = inside(s, y), [a, b] = s[i]; if (y <= b + 2) return; const n = i + 1 < s.length ? s[i + 1][0] : b, k = (y - b) / (n - b || 1); go(k > (way > 0 ? 0.25 : 0.75) ? n : b);
   }
   let quiet = 0; addEventListener('scroll', () => { if (scrollY !== was) { way = Math.sign(scrollY - was); was = scrollY; } if (!('onscrollend' in window)) { clearTimeout(quiet); quiet = setTimeout(align, 260); } }, { passive: true });
   addEventListener('scrollend', align); addEventListener('resize', () => { clearTimeout(quiet); quiet = setTimeout(align, 260); });
+  // Turning a phone or a tablet changes the height of every section, so come back to the one that was being read: spot is its number and how far into it.
+  const startOf = e => e === heads[0] ? 0 : e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0), endOf = i => i + 1 < heads.length ? startOf(heads[i + 1]) : document.documentElement.scrollHeight - innerHeight;
+  let width = innerWidth, spot = [0, 0], noting = 0;
+  function note() { if (innerWidth !== width) return; let i = heads.length - 1; while (i && startOf(heads[i]) > scrollY + 40) i--; const a = startOf(heads[i]); spot = [i, Math.max(0, (scrollY - a) / Math.max(1, endOf(i) - a))]; }
+  function back() { const [i, k] = spot, a = startOf(heads[i]), fits = roomy.matches && heads[i].offsetHeight <= innerHeight + 20; cancelAnimationFrame(glide); glide = 0; scrollTo({ top: a + (fits ? 0 : k * (endOf(i) - a)), behavior: 'instant' }); }
+  addEventListener('scroll', () => { clearTimeout(noting); noting = setTimeout(note, 100); }, { passive: true });
+  addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; const keep = spot; clearTimeout(noting); back(); setTimeout(() => { spot = keep; back(); }, 300); });      // a second time, when the bars of the browser have settled
   for (const type of ['pointerdown', 'touchstart']) addEventListener(type, () => { if (glide) { cancelAnimationFrame(glide); glide = 0; } }, { passive: true });
 
   /* ---------- pictures from the study open larger ---------- */
