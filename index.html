@@ -1,1262 +1,282 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y1QGWK1E5"></script>
-    <script>
+  <!-- Google tag (gtag.js). Loads only on the live site, so local previews never count as visits. -->
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    // Add ?ga_debug to the URL to see events live in GA4 DebugView (and in the console)
-    gtag('config', 'G-9Y1QGWK1E5', /[?&]ga_debug\b/.test(location.search) ? { debug_mode: true } : {});
-    </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danya Li</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    if (location.hostname === 'danyayay.github.io') {
+      var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-9Y1QGWK1E5'; document.head.appendChild(g);
+      gtag('js', new Date());
+      // Add ?ga_debug to the URL to see events live in GA4 DebugView (and in the console)
+      gtag('config', 'G-9Y1QGWK1E5', /[?&]ga_debug\b/.test(location.search) ? { debug_mode: true } : {});
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danya Li – People and self-driving vehicles</title>
+  <meta name="description" content="Danya Li predicts what people will do next around self-driving vehicles, using virtual reality, eye gaze and vision-language models. PhD from DTU.">
+  <link rel="canonical" href="https://danyayay.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Danya Li">
+  <meta property="og:description" content="I predict what people will do next around self-driving vehicles.">
+  <meta property="og:url" content="https://danyayay.github.io/">
+  <meta property="og:image" content="https://danyayay.github.io/media/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffd970">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script src="studies.js" defer></script>
+  <script src="town.js" defer></script>
+  <script src="faroe/chapter.js" defer></script>
+  <noscript><style>.stage { background: url(media/town.jpg) center / contain no-repeat; } .asks, .hint, .opts, .do, .line, .clock, .snap, .toy, .fun, .speeds, .live { display: none; } .library { width: auto; }</style></noscript>
 </head>
 <body>
-
-    <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <div class="nav-inner">
-            <a href="#" class="nav-name">Danya Li</a>
-            <div class="nav-links">
-                <a href="#publications">Publications</a>
-                <a href="#projects">Projects</a>
-                <a href="#education">Education</a>
-                <a href="#experience">Experience</a>
-                <a href="#awards">Awards</a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
+<main>
+  <!-- The town square. Buttons with data-ask start a demo in town.js; the matching template holds its explanation. -->
+  <div class="play" id="top">
+    <header class="top wrap">
+      <a class="name" href="#top"><svg class="mark" viewBox="-1 0 58 58" aria-hidden="true"><g id="duck"><path d="M4 11.500C6.500 16.500 10.500 19 16 19H24.500a13.250 13.250 0 0 1 0 26.500H4z" fill="#dc2626"/><path d="M12 26.500H24a5.750 5.750 0 0 1 0 11.500H12z" fill="#fff"/><path d="M41 16.750H51.500" stroke="#f58a1f" stroke-width="8.500" stroke-linecap="round" fill="none"/><path d="M27 9a8.250 8.250 0 0 1 16.500 0V21H27z" fill="#1d4ed8"/><circle cx="36.500" cy="9.500" r="4" fill="#fff"/><g class="face"><circle cx="37" cy="9.500" r="2" fill="#1c1612"/></g><rect x="0" y="45" width="44" height="5.500" rx="1" fill="currentColor"/><circle cx="10" cy="51.200" r="6.300" fill="#dc2626"/><circle cx="10" cy="51.200" r="1.700" fill="#fff"/><circle cx="34" cy="51.200" r="6.300" fill="#dc2626"/><circle cx="34" cy="51.200" r="1.700" fill="#fff"/></g></svg><span>Danya Li</span></a>
+      <nav aria-label="Sections">
+        <a href="#top">About</a>
+        <a href="#eyes">Work</a>
+        <a href="#publications">Papers</a>
+        <a href="#background">Background</a>
+      </nav>
+    </header>
+    <div class="hero wrap">
+      <!-- First who she is, then the town. -->
+      <div class="pitch" id="about" data-chapter="hello">
+        <button type="button" class="portrait" aria-label="Swap between the photo and the toy" aria-pressed="false"><img src="media/danya.jpg" width="480" height="480" alt="Danya Li, smiling in front of cherry blossoms"><img class="swap" src="media/danya-toy.jpg" width="480" height="480" alt="Danya Li as a toy figure holding a pink flower" loading="lazy"></button>
+        <h1>Hi, I’m Danya Li</h1>
+        <p>I predict what people will do next around self-driving vehicles.</p>
+      </div>
+      <!-- The stage stays in view while the chapters scroll past it. -->
+      <div class="stage">
+        <canvas class="town" role="img" aria-label="A small 3D town square with colourful houses, a black library, cherry trees, a duck pond and a motorway. A toy Danya walks through it and acts out each part of the page."></canvas>
+        <canvas class="isles" role="img" aria-label="A 3D map of the Faroe Islands with ferries, buses and a helicopter moving along their routes."></canvas>
+        <div class="places" aria-hidden="true"></div>
+        <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lids" aria-hidden="true"></div>
+        <div class="marks" aria-hidden="true"></div>
+        <p class="bubble" aria-hidden="true" hidden></p>
+        <span class="tag grey" aria-hidden="true" hidden></span><span class="tag blue" aria-hidden="true" hidden></span><span class="tag" aria-hidden="true" hidden></span>
+        <span class="gaze" aria-hidden="true" hidden></span>
+        <div class="quiz" hidden><p></p><div><button type="button" value="cross">Cross</button><button type="button" value="yield">Yield</button></div></div>
+        <nav class="line" aria-label="Stops on this page">
+          <a href="#top" aria-current="step"><span>Hi</span></a><a href="#town"><span>Town</span></a><a href="#eyes"><span>Eyes</span></a><a href="#quiz"><span>Quiz</span></a><a href="#jam"><span>Traffic</span></a><a href="#bike"><span>Bike</span></a><a href="#everyone"><span>Review</span></a><a href="#islands"><span>Islands</span></a><a href="#publications"><span>Library</span></a>
+          <b class="rider" aria-hidden="true"><svg viewBox="-1 0 58 58"><use href="#duck"/></svg><time></time></b>
+        </nav>
+        <button type="button" class="snap" data-do="photo" aria-label="Take a photo of the scene"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M10 5l2-4h8l2 4h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#1c1612"/><circle cx="16" cy="14.5" r="6.5" fill="#fff"/><circle cx="16" cy="14.5" r="3.6" fill="#1d4ed8"/></svg></button>
+      </div>
+      <div class="story">
+        <div class="intro">
+          <p>I put people in virtual reality, record what they see and where they look, and teach models to predict what they’ll do. The goal is self-driving systems that are safer and more aware of the people around them.</p>
+          <p>I did my PhD in the Machine Learning for Smart Mobility group at DTU in Copenhagen, with a research stay at TU Delft’s Mobility in eXtended Reality lab. In my spare time I take photos, travel and cook.</p>
+          <ul class="contact-links">
+            <li><a href="mailto:danya_li@outlook.com">Email</a></li>
+            <li><a href="https://scholar.google.com/citations?user=GeXN990AAAAJ&amp;hl=en">Google Scholar</a></li>
+            <li><a href="https://github.com/danyayay">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/danya-li-078764181/">LinkedIn</a></li>
+          </ul>
+          <div class="do"><button type="button" data-do="wave">Say hi</button><button type="button" data-do="photo">Take a photo</button></div>
         </div>
-        <div class="nav-mobile" id="nav-mobile">
-            <a href="#about">About</a>
-            <a href="#publications">Publications</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#experience">Experience</a>
-            <a href="#awards">Awards &amp; Teaching</a>
-        </div>
-    </nav>
 
-    <!-- Hero / About -->
-    <section id="about" class="section hero-section">
-        <div class="container">
-            <div class="hero-layout">
-                <!-- Left: Name + Bio -->
-                <div class="hero-bio-col">
-                    <div class="hero-name-block">
-                        <h1 class="hero-name-animated"><span class="name-letter" style="--i:0">D</span><span class="name-letter" style="--i:1">a</span><span class="name-letter" style="--i:2">n</span><span class="name-letter" style="--i:3">y</span><span class="name-letter" style="--i:4">a</span><span class="name-letter name-space"> </span><span class="name-letter" style="--i:5">L</span><span class="name-letter" style="--i:6">i</span></h1>
-                        <!-- <p class="hero-tagline">Ph.D. Researcher &middot; DTU &middot; Copenhagen</p> -->
-                    </div>
-                    <div class="hero-divider"></div>
-                    <p>I completed my Ph.D. at the Machine Learning for Smart Mobility research section at Technical University of Denmark (DTU). During my Ph.D., I was also a visiting researcher at Delft University of Technology (TU Delft), Netherlands, where I collaborate with the Mobility in eXtended Reality lab. My research sits at the intersection of human behavior modeling, multimodal machine learning, and immersive experimentation.</p>
-                    <p>Currently, my focus is multimodal human behavior prediction: combining vision-language models with behavioral signals from virtual reality (VR) studies, such as egocentric video and eye gaze, to predict how people perceive, decide, and act around autonomous systems, and to make these systems safer and more human-aware. More broadly, I am interested in human&#8209;centric AI: adapting pretrained and multimodal models to real-world problems where understanding people matters.</p>
-                    <p>Prior to joining DTU, I obtained my Master’s degree in Civil Engineering with a minor in Data Science from &Eacute;cole Polytechnique F&eacute;d&eacute;rale de Lausanne (EPFL) in Switzerland, and my Bachelor's degree in Transport Engineering from Tongji University in China.</p>
-                    <p>In my spare time, I like taking photos 📷, traveling ✈️, and cooking 🍳.</p>
-                </div>
-                <!-- Right: Photo + Contact -->
-                <div class="hero-photo-col">
-                    <div class="hero-photo-wrap">
-                        <img src="figures/danya_lego.png" alt="Danya Li lego avatar" class="hero-photo hero-photo-lego">
-                        <img src="figures/danya.jpg"      alt="Danya Li"             class="hero-photo hero-photo-real">
-                    </div>
-                    <div class="hero-contact">
-                        <h2>Danya Li</h2>
-                        <div class="contact-links">
-                            <span class="contact-loc">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Copenhagen, Denmark
-                            </span>
-                            <a href="mailto:danya_li@outlook.com">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                danya_li@outlook.com
-                            </a>
-                            <a href="https://scholar.google.com/citations?user=GeXN990AAAAJ&hl=en&oi=ao" target="_blank">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
-                                Google Scholar
-                            </a>
-                            <a href="https://www.linkedin.com/in/danya-li-078764181/" target="_blank">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.1 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.8v2.2h.07c.67-1.27 2.3-2.6 4.73-2.6C22.7 7.6 24 10.02 24 13v11h-5v-9c0-2.15-.04-4.92-3-4.92s-3.46 2.34-3.46 4.76V24H7.5V8z"/></svg>
-                                LinkedIn
-                            </a>
-                            <a href="https://github.com/danyayay" target="_blank">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                                GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <section id="town" class="chapter panel" data-chapter="town">
+          <h2>A small town to try my work in</h2>
+          <p>Every button is a toy version of one of my papers. Pick one, or keep scrolling and I’ll take you through them.</p>
+          <div class="asks">
+            <button type="button" data-ask="cross" aria-pressed="false">Cross the square</button>
+            <button type="button" data-ask="guess" aria-pressed="false">Cross or yield?</button>
+            <button type="button" data-ask="wheels" aria-pressed="false">Get on a bike</button>
+            <button type="button" data-ask="jam" aria-pressed="false">Forecast the traffic</button>
+            <button type="button" data-ask="crowd" aria-pressed="false">Sort 99 experiments</button>
+            <button type="button" data-ask="ducks" aria-pressed="false">Let the ducks cross</button>
+          </div>
+          <div class="opts" data-for="cross">
+            <div class="opt" role="group" aria-label="Comes from"><span>Comes from</span><button type="button" data-opt="angle" value="45" aria-pressed="true">behind</button><button type="button" data-opt="angle" value="90" aria-pressed="false">the side</button><button type="button" data-opt="angle" value="135" aria-pressed="false">the front</button></div>
+            <div class="opt" role="group" aria-label="Shuttles"><span>Shuttles</span><button type="button" data-opt="gap" value="0" aria-pressed="true">one</button><button type="button" data-opt="gap" value="3" aria-pressed="false">3 s apart</button><button type="button" data-opt="gap" value="5" aria-pressed="false">5 s apart</button></div>
+            <div class="opt" role="group" aria-label="Gives way"><span>Gives way</span><button type="button" data-opt="give" value="0" aria-pressed="true">no</button><button type="button" data-opt="give" value="1" aria-pressed="false">yes</button></div>
+            <div class="opt" role="group" aria-label="eHMI, the sign on the shuttle"><span>eHMI sign</span><button type="button" data-opt="sign" value="1" aria-pressed="true">on</button><button type="button" data-opt="sign" value="0" aria-pressed="false">off</button></div>
+          </div>
+          <div class="opts" data-for="wheels" hidden>
+            <div class="opt" role="group" aria-label="The forecast learned from"><span>Learned from</span><button type="button" data-opt="learn" value="0" aria-pressed="true">walkers</button><button type="button" data-opt="learn" value="1" aria-pressed="false">+ a few cyclists</button></div>
+          </div>
+          <div class="opts" data-for="crowd" hidden>
+            <div class="opt" role="group" aria-label="Sort the experiments"><button type="button" data-opt="sort" value="who" aria-pressed="true">Who?</button><button type="button" data-opt="sort" value="how" aria-pressed="false">How?</button><button type="button" data-opt="sort" value="car" aria-pressed="false">Which vehicle?</button><button type="button" data-opt="sort" value="gap" aria-pressed="false">What’s missing?</button></div>
+          </div>
+          <p class="about-demo">Grey dots guess her path from her steps alone. Blue dots also know where she looks. We ran this for real in virtual reality with 51 people, and gaze helped most when the shuttle came from behind, at 45°. <a href="https://gazex-paper.github.io/">GazeX, 2026</a></p>
+          <p class="hint">Drag to turn the town. Tap the square to walk there, or a shuttle to change its mind. <button type="button" data-pause>Pause</button></p>
+          <p class="status" role="status"></p>
+          <template data-about="cross">Grey dots guess her path from her steps alone. Blue dots also know where she looks. We ran this for real in virtual reality with 51 people, and gaze helped most when the shuttle came from behind, at 45°. <a href="https://gazex-paper.github.io/">GazeX, 2026</a></template>
+          <template data-about="guess">Two seconds through her eyes, then you guess the next one. The blue ring is where she looks. In our VR study, a fine-tuned vision-language model got 83.5% right for people it had never seen. <a href="https://egocross-vlm.github.io/">EgoCross-VLM, 2026</a></template>
+          <template data-about="wheels">A forecast that only learned from people on foot sends a cyclist onto the pavement. You don’t have to retrain all of it: a small add-on learns from a few cyclists and keeps to their lane. <a href="https://proceedings.mlr.press/v205/kothari23a.html">Motion Style Transfer, CoRL 2022</a></template>
+          <template data-about="jam">Sensors in the road measure speed. The colours show how fast it will be in the next hour, for whole regions and for every sensor. Tap a car to make it brake. <a href="https://doi.org/10.1109/ITSC55140.2022.9922160">TwoResNet, ITSC 2022</a></template>
+          <template data-about="crowd">Every small figure is one experiment from our review of how pedestrians and cyclists deal with self-driving vehicles. Tap one to see which study it is. <a href="https://hvi-survey.github.io/">Browse them all</a></template>
+          <template data-about="ducks">Just for fun. Tap the pond to add a duck.</template>
+        </section>
 
-    <!-- Publications: categorized list, academic-CV style (newest first within each category) -->
-    <section id="publications" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Publications</h2>
+        <section id="eyes" class="chapter" data-chapter="cross">
+          <h2>Your eyes give you away</h2>
+          <p>Before you step in front of a vehicle, you look at it. In our virtual reality study, 51 people crossed paths with self-driving shuttles while we tracked their steps, head and eyes. Adding gaze and traffic context cut the error in predicting where they end up by 8.47%.</p>
+          <p>Some shuttles had a sign on the windscreen, called an eHMI: a green figure if it would stop, a red one if not. It changed little. How a shuttle moves may already say enough.</p>
+          <p class="key"><span><i class="grey"></i> her steps only</span> <span><i class="blue"></i> steps and gaze</span></p>
+          <div class="opts">
+            <div class="opt" role="group" aria-label="Comes from"><span>Comes from</span><button type="button" data-opt="angle" value="45" aria-pressed="true">behind</button><button type="button" data-opt="angle" value="90" aria-pressed="false">the side</button><button type="button" data-opt="angle" value="135" aria-pressed="false">the front</button></div>
+            <div class="opt" role="group" aria-label="Shuttles"><span>Shuttles</span><button type="button" data-opt="gap" value="0" aria-pressed="true">one</button><button type="button" data-opt="gap" value="3" aria-pressed="false">3 s apart</button><button type="button" data-opt="gap" value="5" aria-pressed="false">5 s apart</button></div>
+            <div class="opt" role="group" aria-label="Gives way"><span>Gives way</span><button type="button" data-opt="give" value="0" aria-pressed="true">no</button><button type="button" data-opt="give" value="1" aria-pressed="false">yes</button></div>
+            <div class="opt" role="group" aria-label="eHMI, the sign on the shuttle"><span>eHMI sign</span><button type="button" data-opt="sign" value="1" aria-pressed="true">on</button><button type="button" data-opt="sign" value="0" aria-pressed="false">off</button></div>
+          </div>
+          <div class="shots" aria-label="Pictures from the real study">
+            <button type="button"><img src="media/vr-square.jpg" width="1100" height="546" loading="lazy" alt="The virtual town square used in the real study, with trees, lamps and shop fronts"></button>
+            <button type="button"><img src="media/vr-go.jpg" width="560" height="524" loading="lazy" alt="In the real study, a shuttle that would stop showed a green walking figure"></button>
+            <button type="button"><img src="media/vr-stay.jpg" width="560" height="524" loading="lazy" alt="In the real study, a shuttle that would not stop showed a red standing figure"></button>
+          </div>
+          <p class="links"><a href="https://gazex-paper.github.io/">Project page</a> <a href="https://arxiv.org/abs/2603.19812">Paper</a> <a href="https://github.com/danyayay/GazeX">Code</a></p>
+        </section>
 
-            <h3 class="subsection-title">Working Papers</h3>
-            <ul class="pub-list">
-                <li class="pub-item" data-paper="egocross-vlm">
-                    <p class="pub-item-title">Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Su, X., Feng, Y., &amp; Krueger, R. <em>Under review</em>, 2026.</p>
-                    <p class="pub-item-links"><a href="https://arxiv.org/abs/2606.09142" target="_blank">arXiv</a><a href="https://github.com/danyayay/EgoCross-VLM" target="_blank">Code</a><a href="https://egocross-vlm.github.io/" target="_blank">Project page</a></p>
-                </li>
-                <li class="pub-item" data-paper="gazex">
-                    <p class="pub-item-title">Eye Gaze-Informed and Context-Aware Pedestrian Trajectory Prediction in Shared Spaces with Automated Shuttles: A Virtual Reality Study</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Feng, Y., &amp; Krueger, R. <em>Under review</em>, 2026.</p>
-                    <p class="pub-item-links"><a href="https://arxiv.org/abs/2603.19812" target="_blank">arXiv</a><a href="https://github.com/danyayay/GazeX" target="_blank">Code</a><a href="https://gazex-paper.github.io/" target="_blank">Project page</a></p>
-                </li>
-                <li class="pub-item" data-paper="population-synthesis">
-                    <p class="pub-item-title">Improving Fidelity and Diversity of Population Synthesis via Latent Generative Flow</p>
-                    <p class="pub-item-meta">Lyu, C., Wu, H., <strong>Li, D.</strong>, Azevedo, C. M. L., Pereira, F. C., &amp; Antoniou, C. <em>Under review</em>, 2026.</p>
-                </li>
-            </ul>
+        <section id="quiz" class="chapter" data-chapter="guess">
+          <h2>Now look through hers</h2>
+          <p>You see two seconds of the street through a pedestrian’s eyes. Will she cross or yield in the next one? Three clips, three different streets. The blue ring is where she looks.</p>
+          <p>We asked vision-language models the same question. One with 2 billion parameters, given gaze and motion too, was right 83.5% of the time, for people it had never seen.</p>
+          <p class="award">Best Paper Award, Workshop on Pedestrian Behavior Prediction, ICRA 2026</p>
+          <div class="do"><button type="button" data-ask="guess">Three more clips</button></div>
+          <p class="links"><a href="https://egocross-vlm.github.io/">Project page</a> <a href="https://arxiv.org/abs/2606.09142">Paper</a> <a href="https://github.com/danyayay/EgoCross-VLM">Code</a></p>
+        </section>
 
-            <h3 class="subsection-title">Journal Articles</h3>
-            <ul class="pub-list">
-                <li class="pub-item" data-paper="hvi-survey">
-                    <p class="pub-item-title">Analyzing the Behaviors of Pedestrians and Cyclists in Interactions with Autonomous Systems Using Controlled Experiments: A Literature Review</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Mao, W., Pereira, F. C., Xiao, Y., Su, X., &amp; Krueger, R. <em>Transportation Research Part F: Traffic Psychology and Behaviour</em>, 114, 270&ndash;307, 2025.</p>
-                    <p class="pub-item-links"><a href="https://doi.org/10.1016/j.trf.2025.05.031" target="_blank">Paper</a><a href="https://hvi-survey.github.io/" target="_blank">Interactive website</a></p>
-                </li>
-                <li class="pub-item" data-paper="tworesnet-scirep">
-                    <p class="pub-item-title">A Two-Level Resolution Neural Network with Enhanced Interpretability for Freeway Traffic Forecasting</p>
-                    <p class="pub-item-meta">Kwak, S., <strong>Li, D.</strong>, &amp; Geroliminis, N. <em>Scientific Reports</em>, 14, 31624, 2024.</p>
-                    <p class="pub-item-links"><a href="https://doi.org/10.1038/s41598-024-78148-1" target="_blank">Paper</a><a href="https://github.com/semink/TwoResNet" target="_blank">Code</a></p>
-                </li>
-                <li class="pub-item" data-paper="cropland-map">
-                    <p class="pub-item-title">Using Machine Learning to Generate an Open-Access Cropland Map from Satellite Images Time Series in the Indian Himalayan Region</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Gajardo, J., Volpi, M., &amp; Defraeye, T. <em>Remote Sensing Applications: Society and Environment</em>, 32, 101057, 2023.</p>
-                    <p class="pub-item-links"><a href="https://doi.org/10.1016/j.rsase.2023.101057" target="_blank">Paper</a><a href="https://github.com/YourVirtualColdChainAssistant/MLsat-cropland-himachal" target="_blank">Code</a></p>
-                </li>
-            </ul>
+        <section id="jam" class="chapter" data-chapter="jam">
+          <h2>How fast will it be in an hour?</h2>
+          <p>Sensors in the road measure how fast the traffic goes. TwoResNet takes the last hour and forecasts the speed for the next one: first the average of whole regions, then every single sensor. It did especially well far ahead.</p>
+          <p>One second here is one minute on the road. Make a car brake and see where it will be slow next.</p>
+          <div class="do"><button type="button" class="brake" data-do="brake">Brake!</button></div>
+          <div class="opts"><div class="opt" role="group" aria-label="Traffic"><span>Traffic</span><button type="button" data-opt="cars" value="0" aria-pressed="false">quiet</button><button type="button" data-opt="cars" value="1" aria-pressed="true">busy</button><button type="button" data-opt="cars" value="2" aria-pressed="false">rush hour</button></div></div>
+          <figure class="speeds">
+            <figcaption><output>Sensor 7</output></figcaption>
+            <svg viewBox="0 0 340 132" role="img" aria-label="Line chart of the speed at one sensor: measured in the past hour, forecast for the next hour">
+              <path class="grid" d="M26 112H332M26 63H332M26 14H332"/><path class="today" d="M179 8V112"/>
+              <g class="axis"><text x="22" y="115.500" text-anchor="end">0</text><text x="22" y="66.500" text-anchor="end">50</text><text x="22" y="17.500" text-anchor="end">100</text><text x="26" y="127">1 hour ago</text><text x="179" y="127" text-anchor="middle">now</text><text x="332" y="127" text-anchor="end">in 1 hour</text></g>
+              <path class="area"/><path class="past"/><path class="next"/><path class="dots"/>
+              <g class="tip" style="display:none"><path/><text y="10" text-anchor="middle"></text></g>
+            </svg>
+            <p class="key"><span><i class="line-past"></i> measured, km/h</span> <span><i class="line-area"></i> region</span> <span><i class="line-next"></i> this sensor</span></p>
+            <label><span>Choose a sensor</span><input type="range" min="1" max="12" value="7" step="1"></label>
+          </figure>
+          <p class="links"><a href="https://doi.org/10.1109/ITSC55140.2022.9922160">Paper</a> <a href="https://github.com/semink/TwoResNet">Code</a></p>
+        </section>
 
-            <h3 class="subsection-title">Conference Papers</h3>
-            <ul class="pub-list">
-                <li class="pub-item" data-paper="motion-style-transfer">
-                    <p class="pub-item-title">Motion Style Transfer: Modular Low-Rank Adaptation for Deep Motion Forecasting</p>
-                    <p class="pub-item-meta">Kothari, P., <strong>Li, D.</strong>, Liu, Y., &amp; Alahi, A. <em>Conference on Robot Learning (CoRL)</em>, 2022.</p>
-                    <p class="pub-item-links"><a href="https://proceedings.mlr.press/v205/kothari23a/kothari23a.pdf" target="_blank">Paper</a><a href="https://github.com/vita-epfl/motion-style-transfer" target="_blank">Code</a></p>
-                </li>
-                <li class="pub-item" data-paper="tworesnet-itsc">
-                    <p class="pub-item-title">TwoResNet: Two-Level Resolution Neural Network for Traffic Forecasting on Freeway Networks</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>*, Kwak, S.*, &amp; Geroliminis, N. <em>IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>, 2022.</p>
-                    <p class="pub-item-links"><a href="https://doi.org/10.1109/ITSC55140.2022.9922160" target="_blank">Paper</a><a href="https://github.com/semink/TwoResNet" target="_blank">Code</a></p>
-                </li>
-            </ul>
+        <section id="bike" class="chapter" data-chapter="wheels">
+          <h2>From walkers to cyclists</h2>
+          <p>People on foot keep to the pavement, cyclists to their lane. A forecast that only learned from walkers gets a cyclist wrong: it sends her onto the pavement, and far too slowly.</p>
+          <p>You don’t have to retrain all of it. We added a small module, 2% extra parameters, and left the rest as it was. After 30 examples of cyclists the error was about 30% lower.</p>
+          <p class="key"><span><i class="grey"></i> learned from walkers</span> <span><i class="blue"></i> plus a few cyclists</span> <span><i class="ring"></i> where she will be</span></p>
+          <div class="opts"><div class="opt" role="group" aria-label="The forecast learned from"><span>Learned from</span><button type="button" data-opt="learn" value="0" aria-pressed="true">walkers</button><button type="button" data-opt="learn" value="1" aria-pressed="false">+ a few cyclists</button></div></div>
+          <p class="links"><a href="https://proceedings.mlr.press/v205/kothari23a/kothari23a.pdf">Paper</a> <a href="https://github.com/vita-epfl/motion-style-transfer">Code</a></p>
+        </section>
 
-            <h3 class="subsection-title">Workshop &amp; Symposium Papers</h3>
-            <ul class="pub-list">
-                <li class="pub-item" data-paper="egocross-vlm">
-                    <p class="pub-item-title">Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Su, X., Feng, Y., &amp; Krueger, R. <em>hEART 2026: 14th Symposium of the European Association for Research in Transportation</em>. <span class="pub-item-note">Extended abstract.</span></p>                </li>
-                <li class="pub-item" data-paper="egocross-vlm">
-                    <p class="pub-item-title">Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models <span class="pub-tag pub-tag-award">Best Paper Award</span></p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Su, X., Feng, Y., &amp; Krueger, R. <em>Workshop on Pedestrian Behavior Prediction, IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026. <span class="pub-item-note">Workshop version.</span></p>                </li>
-                <li class="pub-item" data-paper="gazex">
-                    <p class="pub-item-title">Eye Gaze-Informed and Context-Aware Pedestrian Trajectory Prediction in Shared Spaces with Automated Shuttles: A Virtual Reality Study</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Feng, Y., &amp; Krueger, R. <em>hEART 2025: 13th Symposium of the European Association for Research in Transportation</em>. <span class="pub-item-note">Extended abstract.</span></p>
-                </li>
-                <li class="pub-item" data-paper="hvi-survey">
-                    <p class="pub-item-title">Analyzing the Behaviors of Pedestrians and Cyclists in Interactions with Autonomous Systems Using Controlled Experiments: A Literature Review</p>
-                    <p class="pub-item-meta"><strong>Li, D.</strong>, Mao, W., Pereira, F. C., Xiao, Y., Su, X., &amp; Krueger, R. <em>hEART 2024: 12th Symposium of the European Association for Research in Transportation</em>. <span class="pub-item-note">Short version of the journal article.</span></p>
-                </li>
-            </ul>
+        <section id="everyone" class="chapter" data-chapter="crowd">
+          <h2>99 experiments, sorted</h2>
+          <p>How do pedestrians and cyclists deal with self-driving vehicles? For our literature review we read 99 controlled experiments. Every small figure on the square is one of the 82 you can look up in the study explorer.</p>
+          <p>Ask them a question and they sort themselves. Tap one to see which study it is.</p>
+          <div class="opts asking"><div class="opt" role="group" aria-label="Sort the experiments"><button type="button" data-opt="sort" value="who" aria-pressed="true">Who?</button><button type="button" data-opt="sort" value="how" aria-pressed="false">How?</button><button type="button" data-opt="sort" value="car" aria-pressed="false">Which vehicle?</button><button type="button" data-opt="sort" value="gap" aria-pressed="false">What’s missing?</button></div></div>
+          <p>Three in four put one person in front of one vehicle. Real streets are busier, so the first gap we name is to study many people and vehicles at once.</p>
+          <p class="links"><a class="project-card" data-project="hvi-explorer" href="https://hvi-survey.github.io/">Open the study explorer</a> <a href="https://doi.org/10.1016/j.trf.2025.05.031">Paper</a></p>
+          <p class="fun">Just for fun: <button type="button" data-ask="ducks">let the ducks cross</button></p>
+        </section>
 
-            <p class="pub-note">* Equal contribution</p>
-
-        </div>
-    </section>
-
-    <!-- Projects: interactive paper websites + side projects -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <p class="section-subtitle">Interactive tools I have built, for research and for fun.</p>
-
-            <div class="project-grid">
-                <a class="project-card" data-project="faroe-planner" href="https://faroe-islands-planner.github.io/" target="_blank">
-                    <div class="project-thumb"><img src="figures/proj-faroe.jpg" alt="Faroe Islands public transport planner" loading="lazy"></div>
-                    <div class="project-body">
-                        <span class="pub-tag pub-tag-side">Side project</span>
-                        <h3>Faroe Islands Bus &amp; Ferry Planner</h3>
-                        <p>An unofficial journey planner for buses, ferries, and airport services across the Faroe Islands, built on public timetables converted to GTFS, with an interactive route map.</p>
-                        <span class="project-url">faroe-islands-planner.github.io &rarr;</span>
-                    </div>
-                </a>
-
-                <a class="project-card" data-project="hvi-explorer" href="https://hvi-survey.github.io/" target="_blank">
-                    <div class="project-thumb"><img src="figures/proj-hvi.jpg" alt="Flow chart of 99 studies by research focus, road user, interaction setup, scenario, study method, and modeling approach" loading="lazy"></div>
-                    <div class="project-body">
-                        <span class="pub-tag">Paper website</span>
-                        <h3>Human&ndash;AV Interaction Study Explorer</h3>
-                        <p>Browse and filter all 99 controlled experiments from our literature review on how pedestrians and cyclists interact with autonomous vehicles, shuttles, and delivery robots.</p>
-                        <span class="project-url">hvi-survey.github.io &rarr;</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education (institution as headline, degree below) -->
-    <section id="education" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="experience-list">
-
-                <div class="exp-item">
-                    <div class="exp-date">2023 &ndash; 2026</div>
-                    <div class="exp-content">
-                        <h3>Technical University of Denmark (DTU)</h3>
-                        <p class="item-sub"><span class="sub">Ph.D. in Machine Learning for Human Behavior Prediction</span><span class="loc">Kongens Lyngby, Denmark</span></p>
-                        <ul class="exp-details">
-                            <li><span>Thesis</span><span>Modeling Pedestrian&ndash;Autonomous Vehicle Interactions with Virtual Reality and Deep Learning</span></li>
-                            <li><span>Advisors</span><span><a href="https://ricokrueger.github.io/" target="_blank">Prof. Rico Krueger</a>, <a href="https://orbit.dtu.dk/en/persons/francisco-camara-pereira/" target="_blank">Prof. Francisco C. Pereira</a>, <a href="https://researchportal.helsinki.fi/en/persons/xiang-su/" target="_blank">Prof. Xiang Su</a>, <a href="https://www.aalto.fi/en/people/yu-xiao" target="_blank">Prof. Yu Xiao</a></span></li>
-                            <li><span>Group</span><span><a href="https://www.mlsm.man.dtu.dk/" target="_blank">Machine Learning for Smart Mobility (MLSM)</a>, Department of Technology, Management and Economics</span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="exp-item">
-                    <div class="exp-date">2019 &ndash; 2022</div>
-                    <div class="exp-content">
-                        <h3>&Eacute;cole Polytechnique F&eacute;d&eacute;rale de Lausanne (EPFL)</h3>
-                        <p class="item-sub"><span class="sub">M.Sc. in Civil Engineering, Minor in Data Science</span><span class="loc">Lausanne, Switzerland</span></p>
-                        <ul class="exp-details">
-                            <li><span>Thesis</span><span>Transfer Learning for Deep Motion Forecasting &middot; <a href="https://www.epfl.ch/labs/vita/" target="_blank">Visual Intelligence for Transportation (VITA)</a></span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="exp-item">
-                    <div class="exp-date">2015 &ndash; 2019</div>
-                    <div class="exp-content">
-                        <h3>Tongji University</h3>
-                        <p class="item-sub"><span class="sub">B.Eng. in Transport Engineering</span><span class="loc">Shanghai, China</span></p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience (roles & positions beyond the degrees; kept short, the CV has the details) -->
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="experience-list">
-
-                <div class="exp-item">
-                    <div class="exp-date">Sep 2024 &ndash; Jan 2025</div>
-                    <div class="exp-content">
-                        <h3>Visiting Researcher</h3>
-                        <p class="item-sub"><span class="sub">Mobility in XR Lab, Delft University of Technology</span><span class="loc">Delft, Netherlands</span></p>
-                        <ul class="exp-details">
-                            <li><span>Host</span><span><a href="https://www.tudelft.nl/staff/y.feng/" target="_blank">Dr. Yan Feng</a></span></li>
-                            <!-- <li><span>Funding</span><span>Otto M&oslash;nsted Foundation Research Stay Grant</span></li> -->
-                        </ul>
-                        <p>Conducted immersive VR research on pedestrian interactions with automated shuttles, which became the GazeX study on gaze- and context-aware trajectory prediction.</p>
-                    </div>
-                </div>
-
-                <div class="exp-item">
-                    <div class="exp-date">Aug 2021 &ndash; Jan 2022</div>
-                    <div class="exp-content">
-                        <h3>Data Scientist Intern</h3>
-                        <p class="item-sub"><span class="sub">Swiss Federal Laboratories for Materials Science and Technology (Empa)</span><span class="loc">St. Gallen, Switzerland</span></p>
-                        <p>Built an end-to-end pipeline for cropland detection from satellite time series, delivering open-access 10&nbsp;m cropland maps across 14,600&nbsp;km&sup2; of the Indian Himalayas, 3&times; finer than existing products.</p>
-                    </div>
-                </div>
-
-                <div class="exp-item">
-                    <div class="exp-date">Sep 2020 &ndash; Jul 2021</div>
-                    <div class="exp-content">
-                        <h3>Research Assistant</h3>
-                        <p class="item-sub"><span class="sub">Urban Transport Systems Laboratory (LUTS), EPFL</span><span class="loc">Lausanne, Switzerland</span></p>
-                        <ul class="exp-details">
-                            <!-- <li><span>Supervisors</span><span><a href="https://people.epfl.ch/nikolas.geroliminis" target="_blank">Prof. Nikolas Geroliminis</a>, <a href="https://semink.github.io/" target="_blank">Dr. Semin Kwak</a></span></li> -->
-                        </ul>
-                        <p>Developed a two-level resolution graph neural network for freeway traffic-speed forecasting up to one hour ahead, which became TwoResNet.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Awards & Teaching -->
-    <section id="awards" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Awards &amp; Teaching</h2>
-
-            <h3 class="subsection-title">Awards &amp; Grants</h3>
-            <div class="edu-list">
-                <div class="edu-item">
-                    <div class="edu-date">2026</div>
-                    <div class="edu-content">
-                        <h3>Best Paper Award</h3>
-                        <p class="item-sub"><span class="sub">Workshop on Pedestrian Behavior Prediction at ICRA 2026</span></p>
-                        <p class="edu-degree">For &ldquo;Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models&rdquo;</p>
-                    </div>
-                </div>
-                <div class="edu-item">
-                    <div class="edu-date">2024 &ndash; 2025</div>
-                    <div class="edu-content">
-                        <h3>Otto M&oslash;nsted Foundation</h3>
-                        <ul class="course-list">
-                            <li>Research Stay Grant <span>&middot; 2024 &middot; five-month research stay at TU Delft, Netherlands</span></li>
-                            <li>International Conference Travel Grant <span>&middot; 2024, 2025 &middot; hEART 2024 at Aalto University, Finland, and hEART 2025 in Munich, Germany</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <h3 class="subsection-title">Teaching</h3>
-            <div class="edu-list">
-                <div class="edu-item">
-                    <div class="edu-date">2023 &ndash; 2026</div>
-                    <div class="edu-content">
-                        <h3>Teaching Assistant</h3>
-                        <p class="item-sub"><span class="sub">Technical University of Denmark (DTU)</span><span class="loc">Kongens Lyngby, Denmark</span></p>
-                        <ul class="course-list">
-                            <li>Model-Based Machine Learning <span>&middot; 2025, 2026</span></li>
-                            <li>Advanced Business Analytics <span>&middot; 2024</span></li>
-                            <li>Introduction to Business Analytics <span>&middot; 2023, 2024</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills (hidden; kept for reference)
-    <div class="skills-grid">
-        <div class="skill-group"><h4>Programming</h4><p>Python (PyTorch), C++, Git, LaTeX, SQL</p></div>
-        <div class="skill-group"><h4>Software</h4><p>Unreal Engine 5 (VR), AutoCAD, ArcGIS, VISUM, VISSIM</p></div>
-        <div class="skill-group"><h4>Languages</h4><p>Mandarin (native), English (C1), French (A2)</p></div>
+        <section id="islands" class="chapter" data-chapter="faroe">
+          <h2>Next stop: the Faroe Islands</h2>
+          <p>A side project: a journey planner for the buses, ferries and public helicopter of the Faroe Islands, with places to see. Here they all run by their timetable, and you can turn the clock.</p>
+          <label class="clock"><span><output>10:00</output> in the Faroes</span><input type="range" min="300" max="1439" value="600" step="1" aria-label="Time of day in the Faroe Islands"></label>
+          <div class="do"><button type="button" data-ride="ferry">Follow a ferry</button><button type="button" data-ride="bus">Follow a bus</button><button type="button" data-ride="heli">Follow the helicopter</button><button type="button" data-ride="">See it all</button></div>
+          <p class="riding" role="status"></p>
+          <p class="links"><a class="project-card" data-project="faroe-planner" href="https://faroe-islands-planner.github.io/">Plan a trip</a></p>
+        </section>
+        <section id="publications" class="library" data-chapter="library">
+          <h2>Papers</h2>
+          <p class="live">Toy Danya reads along in the library and tells you what each one is about. The building is modelled on the Black Diamond, the Royal Danish Library in Copenhagen.</p>
+          <h3>Working papers</h3>
+          <ul class="pub-list">
+              <li class="pub-item" data-paper="egocross-vlm" data-say="I see what a pedestrian sees, and guess: will she cross?">
+                <h4 class="pub-item-title">Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models</h4>
+                <p class="pub-item-meta"><strong>Li, D.</strong>, Su, X., Feng, Y., &amp; Krueger, R. <em>Under review</em>, 2026. Earlier versions: ICRA 2026 Workshop on Pedestrian Behavior Prediction (<b>Best Paper Award</b>), hEART 2026.</p>
+                <p class="pub-item-links"><a href="https://arxiv.org/abs/2606.09142">arXiv</a> <a href="https://github.com/danyayay/EgoCross-VLM">Code</a> <a href="https://egocross-vlm.github.io/">Project page</a> <a class="toy" href="#quiz">Try it in the town</a></p>
+              </li>
+              <li class="pub-item" data-paper="gazex" data-say="People look before they step. That helps to tell where they will go.">
+                <h4 class="pub-item-title">Eye Gaze-Informed and Context-Aware Pedestrian Trajectory Prediction in Shared Spaces with Automated Shuttles: A Virtual Reality Study</h4>
+                <p class="pub-item-meta"><strong>Li, D.</strong>, Feng, Y., &amp; Krueger, R. <em>Under review</em>, 2026. Earlier version: hEART 2025.</p>
+                <p class="pub-item-links"><a href="https://arxiv.org/abs/2603.19812">arXiv</a> <a href="https://github.com/danyayay/GazeX">Code</a> <a href="https://gazex-paper.github.io/">Project page</a> <a class="toy" href="#eyes">Try it in the town</a></p>
+              </li>
+              <li class="pub-item" data-paper="controllable-population-synthesis" data-say="Making up a city full of people, and this time you can steer it.">
+                <h4 class="pub-item-title">Controllable Population Synthesis with High Fidelity and Diversity</h4>
+                <p class="pub-item-meta">Wu, H., Lyu, C., <strong>Li, D.</strong>, Azevedo, C. M. L., Pereira, F. C., &amp; Antoniou, C. <em>Under review</em>, 2026.</p>
+              </li>
+          </ul>
+          <h3>Journal articles</h3>
+          <ul class="pub-list">
+              <li class="pub-item" data-paper="population-synthesis" data-say="How do you make up a whole city of people who could be real?">
+                <h4 class="pub-item-title">Improving Fidelity and Diversity of Population Synthesis via Latent Generative Flow</h4>
+                <p class="pub-item-meta">Lyu, C., Wu, H., <strong>Li, D.</strong>, Azevedo, C. M. L., Pereira, F. C., &amp; Antoniou, C. <em>Transportation Research Part C: Emerging Technologies</em>, 196, 106221, 2027.</p>
+                <p class="pub-item-links"><a href="https://doi.org/10.1016/j.trc.2026.106221">Paper</a></p>
+              </li>
+              <li class="pub-item" data-paper="hvi-survey" data-say="I read 99 experiments for this one.">
+                <h4 class="pub-item-title">Analyzing the Behaviors of Pedestrians and Cyclists in Interactions with Autonomous Systems Using Controlled Experiments: A Literature Review</h4>
+                <p class="pub-item-meta"><strong>Li, D.</strong>, Mao, W., Pereira, F. C., Xiao, Y., Su, X., &amp; Krueger, R. <em>Transportation Research Part F: Traffic Psychology and Behaviour</em>, 114, 270–307, 2025. Earlier version: hEART 2024.</p>
+                <p class="pub-item-links"><a href="https://doi.org/10.1016/j.trf.2025.05.031">Paper</a> <a href="https://hvi-survey.github.io/">Interactive website</a> <a class="toy" href="#everyone">Try it in the town</a></p>
+              </li>
+              <li class="pub-item" data-paper="tworesnet-scirep" data-say="The longer story of TwoResNet, also for noisy or missing data.">
+                <h4 class="pub-item-title">A Two-Level Resolution Neural Network with Enhanced Interpretability for Freeway Traffic Forecasting</h4>
+                <p class="pub-item-meta">Kwak, S., <strong>Li, D.</strong>, &amp; Geroliminis, N. <em>Scientific Reports</em>, 14, 31624, 2024.</p>
+                <p class="pub-item-links"><a href="https://doi.org/10.1038/s41598-024-78148-1">Paper</a> <a href="https://github.com/semink/TwoResNet">Code</a></p>
+              </li>
+              <li class="pub-item" data-paper="cropland-map" data-say="This one finds farmland from space, in the Himalayas.">
+                <h4 class="pub-item-title">Using Machine Learning to Generate an Open-Access Cropland Map from Satellite Images Time Series in the Indian Himalayan Region</h4>
+                <p class="pub-item-meta"><strong>Li, D.</strong>, Gajardo, J., Volpi, M., &amp; Defraeye, T. <em>Remote Sensing Applications: Society and Environment</em>, 32, 101057, 2023.</p>
+                <p class="pub-item-links"><a href="https://doi.org/10.1016/j.rsase.2023.101057">Paper</a> <a href="https://github.com/YourVirtualColdChainAssistant/MLsat-cropland-himachal">Code</a></p>
+              </li>
+          </ul>
+          <h3>Conference papers</h3>
+          <ul class="pub-list">
+              <li class="pub-item" data-paper="motion-style-transfer" data-say="Cyclists are not walkers. A small add-on learns the difference.">
+                <h4 class="pub-item-title">Motion Style Transfer: Modular Low-Rank Adaptation for Deep Motion Forecasting</h4>
+                <p class="pub-item-meta">Kothari, P., <strong>Li, D.</strong>, Liu, Y., &amp; Alahi, A. <em>Conference on Robot Learning (CoRL)</em>, 2022.</p>
+                <p class="pub-item-links"><a href="https://proceedings.mlr.press/v205/kothari23a/kothari23a.pdf">Paper</a> <a href="https://github.com/vita-epfl/motion-style-transfer">Code</a> <a class="toy" href="#bike">Try it in the town</a></p>
+              </li>
+              <li class="pub-item" data-paper="tworesnet-itsc" data-say="How fast will the traffic be in an hour? First the regions, then every sensor.">
+                <h4 class="pub-item-title">TwoResNet: Two-Level Resolution Neural Network for Traffic Forecasting on Freeway Networks</h4>
+                <p class="pub-item-meta"><strong>Li, D.</strong>*, Kwak, S.*, &amp; Geroliminis, N. <em>IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>, 2022.</p>
+                <p class="pub-item-links"><a href="https://doi.org/10.1109/ITSC55140.2022.9922160">Paper</a> <a href="https://github.com/semink/TwoResNet">Code</a> <a class="toy" href="#jam">Try it in the town</a></p>
+              </li>
+          </ul>
+          <p class="pub-note">* Equal contribution</p>
+        </section>
+      </div>
     </div>
-    -->
+    <svg class="shore" viewBox="0 0 2880 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q180 0 360 40T720 40T1080 40T1440 40T1800 40T2160 40T2520 40T2880 40V90H0z" fill="#fff" opacity=".35"/><path d="M0 58Q180 24 360 58T720 58T1080 58T1440 58T1800 58T2160 58T2520 58T2880 58V90H0z" fill="#fff"/></svg>
+  </div>
 
-    <!-- Duck Pond -->
-    <section class="pond-section" id="pond">
-        <div class="pond-hint">click to add your duck!</div>
-        <canvas id="pond-canvas"></canvas>
-        <svg class="pond-waves" viewBox="0 0 1440 120" preserveAspectRatio="none">
-            <defs>
-                <clipPath id="wave-clip">
-                    <path id="wave-path" d="" />
-                </clipPath>
-            </defs>
-            <rect x="0" y="0" width="1440" height="120" fill="#FEF3C7" clip-path="url(#wave-clip)" />
-        </svg>
+    <section id="background" class="wrap">
+      <h2>The way here</h2>
+      <div class="route">
+        <b class="rider" aria-hidden="true"><svg viewBox="-1 0 58 58"><use href="#duck"/></svg></b>
+        <dl>
+        <div><dt>2023 – 2026</dt><dd><strong>PhD, Technical University of Denmark (DTU)</strong><br>Thesis: Modeling Pedestrian–Autonomous Vehicle Interactions with Virtual Reality and Deep Learning. Advised by <a href="https://ricokrueger.github.io/">Rico Krueger</a>, <a href="https://orbit.dtu.dk/en/persons/francisco-camara-pereira/">Francisco C. Pereira</a>, <a href="https://researchportal.helsinki.fi/en/persons/xiang-su/">Xiang Su</a> and <a href="https://www.aalto.fi/en/people/yu-xiao">Yu Xiao</a>.</dd></div>
+        <div><dt>2024 – 2025</dt><dd><strong>Visiting researcher, TU Delft</strong><br>Five months in the Mobility in XR lab, hosted by <a href="https://www.tudelft.nl/staff/y.feng/">Yan Feng</a>, running the VR study that became GazeX. Funded by the Otto Mønsted Foundation.</dd></div>
+        <div><dt>2021 – 2022</dt><dd><strong>Data scientist intern, Empa</strong><br>Mapped cropland from satellite images: open 10 m maps of 14,600 km² of the Indian Himalayas.</dd></div>
+        <div><dt>2020 – 2021</dt><dd><strong>Research assistant, Urban Transport Systems Laboratory, EPFL</strong><br>Built the freeway forecasting network that became TwoResNet.</dd></div>
+        <div><dt>2019 – 2022</dt><dd><strong>MSc in Civil Engineering, minor in Data Science, EPFL</strong><br>Thesis on transfer learning for motion forecasting, at the <a href="https://www.epfl.ch/labs/vita/">VITA lab</a>.</dd></div>
+        <div><dt>2015 – 2019</dt><dd><strong>BEng in Transport Engineering, Tongji University</strong></dd></div>
+        </dl>
+      </div>
+      <dl class="rows">
+        <div><dt>Awards</dt><dd>Best Paper Award, Workshop on Pedestrian Behavior Prediction, ICRA 2026. Otto Mønsted Foundation grants for a research stay (2024) and conference travel (2024, 2025).</dd></div>
+        <div><dt>Teaching</dt><dd>Teaching assistant at DTU: Model-Based Machine Learning (2025, 2026), Advanced Business Analytics (2024), Introduction to Business Analytics (2023, 2024).</dd></div>
+      </dl>
     </section>
+</main>
+  <dialog class="photo"><form method="dialog"><button aria-label="Close"><img alt=""></button></form><p></p></dialog>
 
-    <!-- Footer -->
-    <footer class="footer pond-footer">
-        <div class="container">
-            <p>&copy; 2026 Danya Li &middot; Last updated November 2026</p>
-        </div>
-    </footer>
-
-    <script>
-        // ===== Hero name letter animation =====
-        (function() {
-            const letters = document.querySelectorAll('.name-letter');
-            letters.forEach(el => el.classList.add('name-letter-in'));
-        })();
-
-        // ===== Mouse-reactive hero background =====
-        (function() {
-            const hero = document.querySelector('.hero-section');
-            if (!hero) return;
-            let mouseX = 0.5, mouseY = 0.5;
-            let currentX = 0.5, currentY = 0.5;
-            let raf;
-
-            hero.addEventListener('mousemove', (e) => {
-                const rect = hero.getBoundingClientRect();
-                mouseX = (e.clientX - rect.left) / rect.width;
-                mouseY = (e.clientY - rect.top) / rect.height;
-            });
-
-            hero.addEventListener('mouseleave', () => {
-                mouseX = 0.5;
-                mouseY = 0.5;
-            });
-
-            function lerp(a, b, t) { return a + (b - a) * t; }
-
-            function tick() {
-                currentX = lerp(currentX, mouseX, 0.06);
-                currentY = lerp(currentY, mouseY, 0.06);
-                const x1 = (currentX * 40).toFixed(1);
-                const y1 = (currentY * 30).toFixed(1);
-                const x2 = (80 - currentX * 30).toFixed(1);
-                const y2 = (80 - currentY * 20).toFixed(1);
-                hero.style.setProperty('--orb1-x', `${x1}%`);
-                hero.style.setProperty('--orb1-y', `${y1}%`);
-                hero.style.setProperty('--orb2-x', `${x2}%`);
-                hero.style.setProperty('--orb2-y', `${y2}%`);
-                raf = requestAnimationFrame(tick);
-            }
-            tick();
-        })();
-
-        // Mobile nav
-        const toggle = document.getElementById('nav-toggle');
-        const mobileNav = document.getElementById('nav-mobile');
-        toggle.addEventListener('click', () => {
-            toggle.classList.toggle('active');
-            mobileNav.classList.toggle('open');
-        });
-        document.querySelectorAll('.nav-mobile a').forEach(link => {
-            link.addEventListener('click', () => {
-                toggle.classList.remove('active');
-                mobileNav.classList.remove('open');
-            });
-        });
-
-        // Navbar scroll effect
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 20);
-        });
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-
-        // Scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-        document.querySelectorAll('.project-card, .exp-item, .edu-item').forEach(el => {
-            el.classList.add('reveal');
-            observer.observe(el);
-        });
-
-        // ===== Analytics: GA4 key events (event names + params listed in CLAUDE.md) =====
-        (function() {
-            const DEBUG = /[?&]ga_debug\b/.test(location.search);
-            function track(name, params) {
-                if (DEBUG) console.log('[ga]', name, params || {});
-                if (typeof gtag === 'function') gtag('event', name, params);
-            }
-            const slug = s => s.trim().toLowerCase().replace(/&/g, 'and')
-                .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 100);
-
-            function contactMethod(href) {
-                if (href.startsWith('mailto:')) return 'email';
-                if (href.includes('scholar.google')) return 'google_scholar';
-                if (href.includes('linkedin.com')) return 'linkedin';
-                if (href.includes('github.com')) return 'github';
-                return 'other';
-            }
-
-            // --- Link clicks: one delegated listener covers every outgoing link ---
-            function onLinkClick(e) {
-                if (e.type === 'auxclick' && e.button !== 1) return;   // middle-click opens a tab too
-                const a = e.target.closest('a[href]');
-                if (!a || a.getAttribute('href').startsWith('#')) return;
-                const link_url = a.href;
-                const pub = a.closest('.pub-item');
-
-                if (a.closest('.contact-links')) {
-                    track('contact_click', { method: contactMethod(a.getAttribute('href')), link_url });
-                } else if (pub) {
-                    const heading = pub.closest('.pub-list')?.previousElementSibling;
-                    track('publication_click', {
-                        paper: pub.dataset.paper || slug(pub.querySelector('.pub-item-title').textContent),
-                        link_type: slug(a.textContent),              // paper / arxiv / code / project_page / interactive_website
-                        pub_category: heading ? slug(heading.textContent) : 'other',
-                        link_url
-                    });
-                } else if (a.classList.contains('project-card')) {
-                    track('project_click', {
-                        project: a.dataset.project || slug(a.querySelector('h3').textContent),
-                        link_url
-                    });
-                } else {
-                    track('external_link_click', {
-                        link_text: a.textContent.trim().slice(0, 100),
-                        section: a.closest('section')?.id || 'other',
-                        link_url
-                    });
-                }
-            }
-            document.addEventListener('click', onLinkClick);
-            document.addEventListener('auxclick', onLinkClick);
-
-            // Many people copy the address instead of clicking mailto:
-            document.addEventListener('copy', () => {
-                if (String(window.getSelection()).includes('@')) track('contact_click', { method: 'email_copy' });
-            });
-
-            // --- Scroll depth milestones (bottom of viewport vs page height, like GA's own scroll event) ---
-            const marks = [25, 50, 75, 90];
-            let maxPct = 0;
-            window.addEventListener('scroll', () => {
-                const pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
-                maxPct = Math.max(maxPct, pct);
-                while (marks.length && maxPct >= marks[0]) track('scroll_depth', { percent_scrolled: marks.shift() });
-                checkReadComplete();
-            }, { passive: true });
-
-            // --- Read complete: reached 90% AND spent >= 30 s with the tab visible ---
-            let visibleSec = 0, readDone = false;
-            const readTimer = setInterval(() => {
-                if (!document.hidden) visibleSec++;
-                checkReadComplete();
-            }, 1000);
-            function checkReadComplete() {
-                if (readDone || maxPct < 90 || visibleSec < 30) return;
-                readDone = true;
-                clearInterval(readTimer);
-                track('read_complete');
-            }
-
-            // --- Section views: a section counts once it fills the screen (or is half visible) for 1 s ---
-            const dwell = {};
-            const secObs = new IntersectionObserver(entries => {
-                entries.forEach(en => {
-                    const id = en.target.id;
-                    const inView = en.intersectionRatio >= 0.5 || en.intersectionRect.height >= window.innerHeight * 0.4;
-                    if (inView && !dwell[id]) {
-                        dwell[id] = setTimeout(() => {
-                            secObs.unobserve(en.target);
-                            track('section_view', { section: id });
-                        }, 1000);
-                    } else if (!inView && dwell[id]) {
-                        clearTimeout(dwell[id]);
-                        delete dwell[id];
-                    }
-                });
-            }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
-            document.querySelectorAll('section[id]:not(#about)').forEach(s => secObs.observe(s));
-        })();
-
-        // ===== Duck Pond =====
-        (function() {
-            const canvas = document.getElementById('pond-canvas');
-            const ctx = canvas.getContext('2d');
-            const ducks = [];
-            const ripples = [];
-            let W, H;
-
-            function resize() {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                W = canvas.width = rect.width;
-                H = canvas.height = rect.height;
-            }
-            window.addEventListener('resize', resize);
-            resize();
-
-            // Watercolor pond background - warm golden theme
-            function drawPond() {
-                // Warm amber-to-cream pond base (matching site palette)
-                const grad = ctx.createLinearGradient(0, 0, 0, H);
-                grad.addColorStop(0, 'rgba(254, 243, 199, 0.85)');
-                grad.addColorStop(0.4, 'rgba(251, 191, 36, 0.68)');
-                grad.addColorStop(1, 'rgba(245, 158, 11, 0.55)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, W, H);
-
-                // Warm shimmer blotches (cream and soft orange tones)
-                const time = Date.now() * 0.0003;
-                for (let i = 0; i < 8; i++) {
-                    const x = W * (0.1 + 0.8 * ((i * 0.137 + Math.sin(time + i)) % 1));
-                    const y = H * (0.2 + 0.6 * ((i * 0.293 + Math.cos(time * 0.7 + i * 2)) % 1));
-                    const r = 60 + 40 * Math.sin(time + i * 1.5);
-                    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-                    g.addColorStop(0, i % 2 === 0 ? 'rgba(255, 255, 255, 0.25)' : 'rgba(234, 88, 12, 0.12)');
-                    g.addColorStop(1, 'rgba(251, 191, 36, 0)');
-                    ctx.fillStyle = g;
-                    ctx.beginPath();
-                    ctx.arc(x, y, r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                // Lily pads - warm cream and gold tones
-                for (let i = 0; i < 5; i++) {
-                    const lx = W * (0.1 + i * 0.2);
-                    const ly = H * (0.5 + 0.2 * Math.sin(time * 0.5 + i * 3));
-                    const lr = 14 + 5 * Math.sin(time + i);
-                    ctx.fillStyle = 'rgba(254, 243, 199, 0.45)';
-                    ctx.beginPath();
-                    ctx.ellipse(lx, ly, lr, lr * 0.65, 0.3 * i, 0, Math.PI * 1.8);
-                    ctx.fill();
-                    // Little flower dot - warm accent red
-                    ctx.fillStyle = 'rgba(220, 38, 38, 0.4)';
-                    ctx.beginPath();
-                    ctx.arc(lx, ly, 3, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-
-            // Ripple class
-            class Ripple {
-                constructor(x, y) {
-                    this.x = x; this.y = y;
-                    this.r = 0; this.maxR = 30 + Math.random() * 20;
-                    this.alpha = 0.5;
-                }
-                update() {
-                    this.r += 0.6;
-                    this.alpha = 0.5 * (1 - this.r / this.maxR);
-                    return this.r < this.maxR;
-                }
-                draw() {
-                    ctx.strokeStyle = `rgba(251, 191, 36, ${this.alpha * 0.7})`;
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-                    ctx.stroke();
-                }
-            }
-
-            // Duck class
-            class Duck {
-                constructor(x, y, isFalling = false) {
-                    this.x = x; this.y = y;
-                    this.vx = (Math.random() - 0.5) * 0.6;
-                    this.vy = (Math.random() - 0.5) * 0.3;
-                    this.size = 18 + Math.random() * 8;
-                    this.bobPhase = Math.random() * Math.PI * 2;
-                    this.dir = this.vx >= 0 ? 1 : -1;
-                    this.turnTimer = 100 + Math.random() * 200;
-                    this.spawnTime = Date.now();
-                    this.alpha = 0;
-                    this.isFalling = isFalling;
-                    if (isFalling) {
-                        this.y = -this.size * 2; // Start from top of page
-                        this.fallVelocity = 0;
-                        this.fallAcceleration = 0.08 + Math.random() * 0.12; // Different falling rates (0.08 - 0.20)
-                    } else {
-                        this.fallVelocity = null;
-                        this.fallAcceleration = null;
-                    }
-                    // Color variation - blue and warm accent tones matching site
-                    // const useWarmDuck = Math.random() > 0.5;
-                    // if (useWarmDuck) {
-                    //     // Warm accent duck (orange/yellow)
-                    //     const hue = 32 + Math.random() * 12;
-                    //     const sat = 75 + Math.random() * 15;
-                    //     this.bodyColor = `hsl(${hue}, ${sat}%, 60%)`;
-                    //     this.headColor = `hsl(${hue - 5}, ${sat + 10}%, 52%)`;
-                    // } else {
-                    //     // white accent duck 
-                    //     // const hue = 200 + Math.random() * 30;
-                    //     // const sat = 70 + Math.random() * 20;
-                    //     // this.bodyColor = `hsl(${hue}, ${sat}%, 62%)`;
-                    //     // this.headColor = `hsl(${hue - 5}, ${sat + 10}%, 52%)`;
-                    //     // White ducks with slight variation
-                    //     const lightness = 85 + Math.random() * 10;
-                    //     this.bodyColor = `hsl(0, 0%, ${lightness}%)`;
-                    //     this.headColor = `hsl(0, 0%, ${lightness - 5}%)`;
-                    // }
-                    // White ducks with slight variation
-                    const lightness = 85 + Math.random() * 10;
-                    this.bodyColor = `hsl(0, 0%, ${lightness}%)`;
-                    this.headColor = `hsl(0, 0%, ${lightness - 5}%)`;
-                }
-                update() {
-                    // Fade in
-                    const age = Date.now() - this.spawnTime;
-                    this.alpha = Math.min(1, age / 500);
-
-                    if (this.isFalling) {
-                        // Falling animation - accelerate downward with varying rates
-                        this.fallVelocity += this.fallAcceleration; // gravity with individual acceleration
-                        this.y += this.fallVelocity;
-                        this.x += (Math.random() - 0.5) * 0.5; // slight drift side to side
-                        this.bobPhase += 0.15; // spin as falling
-                        
-                        // Fade out as falling (fade away effect)
-                        const fallAge = Date.now() - this.spawnTime;
-                        const fadeDuration = 2000; // 2 seconds to fully fade
-                        this.alpha = Math.max(0, 1 - (fallAge - 500) / fadeDuration); // Start fading after 0.5s
-                        
-                        // Stop falling when below the entire viewport/page
-                        return this.y > window.innerHeight + this.size * 2;
-                    } else {
-                        this.bobPhase += 0.04;
-                        this.x += this.vx;
-                        this.y += this.vy;
-
-                        // Bounce off edges and constrain to wave
-                        if (this.x < this.size) { this.x = this.size; this.vx *= -1; this.dir = 1; }
-                        if (this.x > W - this.size) { this.x = W - this.size; this.vx *= -1; this.dir = -1; }
-                        
-                        // Get wave height at duck's x position and constrain duck above it
-                        const waveHeightAtX = getWaveHeightAtX(this.x);
-                        if (this.y < waveHeightAtX + this.size) { 
-                            this.y = waveHeightAtX + this.size; 
-                            this.vy *= -1; 
-                        }
-                        if (this.y > H - this.size) { this.y = H - this.size; this.vy *= -1; }
-
-                        // Random direction changes
-                        this.turnTimer--;
-                        if (this.turnTimer <= 0) {
-                            this.vx = (Math.random() - 0.5) * 0.6;
-                            this.vy = (Math.random() - 0.5) * 0.3;
-                            this.dir = this.vx >= 0 ? 1 : -1;
-                            this.turnTimer = 100 + Math.random() * 200;
-                        }
-
-                        // Occasional ripple
-                        if (Math.random() < 0.008) {
-                            ripples.push(new Ripple(this.x, this.y + this.size * 0.3));
-                        }
-                    }
-                    return false;
-                }
-                draw() {
-                    const s = this.size;
-                    const bob = Math.sin(this.bobPhase) * 2;
-                    const dx = this.x;
-                    const dy = this.y + bob;
-
-                    ctx.save();
-                    ctx.globalAlpha = this.alpha;
-                    ctx.translate(dx, dy);
-                    ctx.scale(this.dir, 1);
-
-                    // Wake/trail in water - warm shimmer
-                    ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
-                    ctx.beginPath();
-                    ctx.ellipse(0, s * 0.35, s * 0.9, s * 0.2, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Main body - wide and flat like a duck
-                    ctx.fillStyle = this.bodyColor;
-                    ctx.beginPath();
-                    ctx.ellipse(0, s * 0.15, s * 0.75, s * 0.45, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Fluffy body texture
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-                    for (let i = 0; i < 14; i++) {
-                        const angle = (i / 14) * Math.PI * 2;
-                        const distance = s * 0.42;
-                        const x = Math.cos(angle) * distance;
-                        const y = Math.sin(angle) * distance + s * 0.15;
-                        const fuzzSize = s * 0.07 + Math.random() * s * 0.05;
-                        ctx.beginPath();
-                        ctx.arc(x, y, fuzzSize, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    // Neck - elongated for duck characteristic
-                    ctx.fillStyle = this.headColor;
-                    ctx.beginPath();
-                    ctx.ellipse(s * 0.42, -s * 0.15, s * 0.15, s * 0.25, 0.15, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Head - smaller and positioned at top of neck
-                    ctx.fillStyle = this.headColor;
-                    ctx.beginPath();
-                    ctx.arc(s * 0.5, -s * 0.42, s * 0.28, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Head fluffy texture
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-                    for (let i = 0; i < 10; i++) {
-                        const angle = (i / 10) * Math.PI * 2;
-                        const distance = s * 0.27;
-                        const x = s * 0.5 + Math.cos(angle) * distance;
-                        const y = -s * 0.42 + Math.sin(angle) * distance;
-                        const fuzzSize = s * 0.055;
-                        ctx.beginPath();
-                        ctx.arc(x, y, fuzzSize, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    // Wing detail - wide duck wings
-                    ctx.strokeStyle = 'rgba(220, 220, 220, 0.45)';
-                    ctx.lineWidth = 1.3;
-                    ctx.beginPath();
-                    ctx.ellipse(-s * 0.08, s * 0.18, s * 0.4, s * 0.32, -0.1, 0.2, Math.PI * 1.6);
-                    ctx.stroke();
-
-                    // Additional wing curve
-                    ctx.strokeStyle = 'rgba(220, 220, 220, 0.3)';
-                    ctx.lineWidth = 0.9;
-                    ctx.beginPath();
-                    ctx.quadraticCurveTo(-s * 0.35, s * 0.1, -s * 0.25, s * 0.35);
-                    ctx.stroke();
-
-                    // Tail - small upright duck tail
-                    ctx.fillStyle = this.bodyColor;
-                    ctx.beginPath();
-                    ctx.ellipse(-s * 0.6, s * 0.0, s * 0.2, s * 0.4, 0.25, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Tail highlights
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
-                    ctx.beginPath();
-                    ctx.arc(-s * 0.75, -s * 0.08, s * 0.12, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Large expressive eye
-                    ctx.fillStyle = '#2a2a2a';
-                    ctx.beginPath();
-                    ctx.arc(s * 0.62, -s * 0.45, s * 0.085, 0, Math.PI * 2);
-                    ctx.fill();
-                    
-                    // Eye white shine
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-                    ctx.beginPath();
-                    ctx.arc(s * 0.62, -s * 0.45, s * 0.04, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Eye highlight - bright and cute
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-                    ctx.beginPath();
-                    ctx.arc(s * 0.65, -s * 0.48, s * 0.038, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Duck bill - long and flat like real duck
-                    ctx.fillStyle = '#FF6B1A';
-                    ctx.beginPath();
-                    ctx.ellipse(s * 0.8, -s * 0.42, s * 0.145, s * 0.095, 0.15, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Bill darker edge for dimension
-                    ctx.strokeStyle = '#D94100';
-                    ctx.lineWidth = 0.7;
-                    ctx.beginPath();
-                    ctx.ellipse(s * 0.8, -s * 0.42, s * 0.145, s * 0.095, 0.15, 0, Math.PI * 2);
-                    ctx.stroke();
-
-                    // Smile/cheek line - subtle
-                    ctx.strokeStyle = 'rgba(100, 100, 100, 0.25)';
-                    ctx.lineWidth = 0.6;
-                    ctx.beginPath();
-                    ctx.quadraticCurveTo(s * 0.2, s * 0.28, s * 0.35, s * 0.32);
-                    ctx.stroke();
-
-                    ctx.restore();
-                }
-            }
-
-            // Click handler
-            canvas.addEventListener('click', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                ducks.push(new Duck(x, y, false));
-                // Splash ripples
-                for (let i = 0; i < 3; i++) {
-                    ripples.push(new Ripple(
-                        x + (Math.random() - 0.5) * 20,
-                        y + (Math.random() - 0.5) * 20
-                    ));
-                }
-
-                // Check if pond is almost full (more than 180 ducks)
-                if (ducks.length > 180) {
-                    triggerReset();
-                }
-            });
-
-            // Reset function - make all ducks fall and clear pond
-            function triggerReset() {
-                // Convert all existing ducks to falling state
-                ducks.forEach(duck => {
-                    duck.isFalling = true;
-                    duck.fallVelocity = 0;
-                    duck.spawnTime = Date.now();
-                });
-                
-                // After pond ducks finish falling (1.5 seconds), trigger Easter Egg
-                setTimeout(() => {
-                    triggerEasterEgg();
-                    
-                    // After Easter Egg display (5-6 seconds total)
-                    // Reset pond after Easter Eggs disappear
-                    setTimeout(() => {
-                        ducks.length = 0; // Clear all ducks
-                        ripples.length = 0; // Clear ripples
-                        // Start with 2 new ducks
-                        ducks.push(new Duck(W * 0.3, H * 0.5, false));
-                        ducks.push(new Duck(W * 0.7, H * 0.4, false));
-                    }, 6000); // 5-6 seconds after Easter Egg triggers
-                }, 500); // Wait for pond falling animation to complete
-            }
-
-            // Easter Egg: Spawn many falling ducks across the entire page
-            function triggerEasterEgg() {
-                // Create a global falling ducks container overlay
-                if (!document.getElementById('falling-ducks-overlay')) {
-                    const overlay = document.createElement('div');
-                    overlay.id = 'falling-ducks-overlay';
-                    overlay.style.cssText = `
-                        position: fixed;
-                        top: 0;
-                        left: 0;
-                        right: 0;
-                        bottom: 0;
-                        pointer-events: none;
-                        z-index: 50;
-                    `;
-                    document.body.appendChild(overlay);
-                }
-                
-                const overlay = document.getElementById('falling-ducks-overlay');
-                overlay.innerHTML = ''; // Clear previous ducks
-
-                // Spawn 180-200 ducks across the viewport
-                const numDucks = 180 + Math.floor(Math.random() * 20);
-                for (let i = 0; i < numDucks; i++) {
-                    setTimeout(() => {
-                        const x = Math.random() * window.innerWidth;
-                        const y = -50; // Start above viewport
-                        const fallSpeed = 1.5 + Math.random() * 3; // 2-4
-                        const rotation = Math.random() * 360;
-                        const swayAmount = 20 + Math.random() * 40; // Horizontal sway
-                        const swaySpeed = 0.5 + Math.random() * 1.5;
-                        
-                        createFallingDuck(overlay, x, y, fallSpeed, rotation, swayAmount, swaySpeed);
-                    }, i * 30); // Stagger spawn time
-                }
-            }
-
-            // Create individual falling duck element
-            function createFallingDuck(container, startX, startY, fallSpeed, rotation, swayAmount, swaySpeed) {
-                // Create canvas element for duck drawing
-                const canvas = document.createElement('canvas');
-                canvas.width = 60;
-                canvas.height = 60;
-                const ctx = canvas.getContext('2d');
-                
-                // Duck rendering properties
-                const duckSize = 20;
-                const lightness = 85 + Math.random() * 10;
-                const bodyColor = `hsl(0, 0%, ${lightness}%)`;
-                const headColor = `hsl(0, 0%, ${lightness - 5}%)`;
-                
-                // Draw duck on canvas
-                function drawDuckOnCanvas() {
-                    ctx.clearRect(0, 0, 60, 60);
-                    const centerX = 30;
-                    const centerY = 30;
-                    const s = duckSize;
-                    
-                    ctx.save();
-                    ctx.translate(centerX, centerY);
-                    
-                    // Wake/trail in water - warm shimmer
-                    ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
-                    ctx.beginPath();
-                    ctx.ellipse(0, s * 0.35, s * 0.9, s * 0.2, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Main body
-                    ctx.fillStyle = bodyColor;
-                    ctx.beginPath();
-                    ctx.ellipse(0, s * 0.15, s * 0.75, s * 0.45, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Fluffy body texture
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-                    for (let i = 0; i < 14; i++) {
-                        const angle = (i / 14) * Math.PI * 2;
-                        const distance = s * 0.42;
-                        const x = Math.cos(angle) * distance;
-                        const y = Math.sin(angle) * distance + s * 0.15;
-                        const fuzzSize = s * 0.07 + Math.random() * s * 0.05;
-                        ctx.beginPath();
-                        ctx.arc(x, y, fuzzSize, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    // Neck
-                    ctx.fillStyle = headColor;
-                    ctx.beginPath();
-                    ctx.ellipse(s * 0.42, -s * 0.15, s * 0.15, s * 0.25, 0.15, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Head
-                    ctx.fillStyle = headColor;
-                    ctx.beginPath();
-                    ctx.arc(s * 0.5, -s * 0.42, s * 0.28, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Head fluffy texture
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-                    for (let i = 0; i < 10; i++) {
-                        const angle = (i / 10) * Math.PI * 2;
-                        const distance = s * 0.27;
-                        const x = s * 0.5 + Math.cos(angle) * distance;
-                        const y = -s * 0.42 + Math.sin(angle) * distance;
-                        const fuzzSize = s * 0.055;
-                        ctx.beginPath();
-                        ctx.arc(x, y, fuzzSize, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    // Wing detail
-                    ctx.strokeStyle = 'rgba(220, 220, 220, 0.45)';
-                    ctx.lineWidth = 1.3;
-                    ctx.beginPath();
-                    ctx.ellipse(-s * 0.08, s * 0.18, s * 0.4, s * 0.32, -0.1, 0.2, Math.PI * 1.6);
-                    ctx.stroke();
-
-                    // Additional wing curve
-                    ctx.strokeStyle = 'rgba(220, 220, 220, 0.3)';
-                    ctx.lineWidth = 0.9;
-                    ctx.beginPath();
-                    ctx.quadraticCurveTo(-s * 0.35, s * 0.1, -s * 0.25, s * 0.35);
-                    ctx.stroke();
-
-                    // Tail
-                    ctx.fillStyle = bodyColor;
-                    ctx.beginPath();
-                    ctx.ellipse(-s * 0.6, s * 0.0, s * 0.2, s * 0.4, 0.25, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Tail highlights
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
-                    ctx.beginPath();
-                    ctx.arc(-s * 0.75, -s * 0.08, s * 0.12, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Large expressive eye
-                    ctx.fillStyle = '#2a2a2a';
-                    ctx.beginPath();
-                    ctx.arc(s * 0.62, -s * 0.45, s * 0.085, 0, Math.PI * 2);
-                    ctx.fill();
-                    
-                    // Eye white shine
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-                    ctx.beginPath();
-                    ctx.arc(s * 0.62, -s * 0.45, s * 0.04, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Eye highlight
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-                    ctx.beginPath();
-                    ctx.arc(s * 0.65, -s * 0.48, s * 0.038, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Duck bill
-                    ctx.fillStyle = '#FF6B1A';
-                    ctx.beginPath();
-                    ctx.ellipse(s * 0.8, -s * 0.42, s * 0.145, s * 0.095, 0.15, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Bill darker edge
-                    ctx.strokeStyle = '#D94100';
-                    ctx.lineWidth = 0.7;
-                    ctx.beginPath();
-                    ctx.ellipse(s * 0.8, -s * 0.42, s * 0.145, s * 0.095, 0.15, 0, Math.PI * 2);
-                    ctx.stroke();
-
-                    // Smile/cheek line
-                    ctx.strokeStyle = 'rgba(100, 100, 100, 0.25)';
-                    ctx.lineWidth = 0.6;
-                    ctx.beginPath();
-                    ctx.quadraticCurveTo(s * 0.2, s * 0.28, s * 0.35, s * 0.32);
-                    ctx.stroke();
-
-                    ctx.restore();
-                }
-                
-                drawDuckOnCanvas();
-                
-                const duckWrapper = document.createElement('div');
-                duckWrapper.style.cssText = `
-                    position: fixed;
-                    user-select: none;
-                    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-                `;
-                duckWrapper.appendChild(canvas);
-                
-                // Get random start position and duration
-                const duration = (window.innerHeight + 200) / (fallSpeed * 100);
-                const startTime = Date.now();
-                
-                container.appendChild(duckWrapper);
-                
-                function animate() {
-                    const elapsed = (Date.now() - startTime) / 1000;
-                    if (elapsed > duration) {
-                        duckWrapper.remove();
-                        return;
-                    }
-                    
-                    // Vertical fall
-                    const y = startY + (fallSpeed * 100 * elapsed);
-                    
-                    // Horizontal sway (sine wave motion)
-                    const sway = Math.sin(elapsed * swaySpeed) * swayAmount;
-                    const x = startX + sway;
-                    
-                    // Spin as it falls
-                    const spin = (elapsed * 360 * fallSpeed) + rotation;
-                    
-                    duckWrapper.style.left = x + 'px';
-                    duckWrapper.style.top = y + 'px';
-                    duckWrapper.style.transform = `translate(-50%, -50%) rotate(${spin}deg)`;
-                    duckWrapper.style.opacity = Math.max(0, 1 - elapsed / (duration - 0.3)); // Fade out at end
-                    
-                    requestAnimationFrame(animate);
-                }
-                
-                animate();
-            }
-
-            // Animation loop
-            function animate() {
-                ctx.clearRect(0, 0, W, H);
-                drawPond();
-
-                // Update & draw ripples
-                for (let i = ripples.length - 1; i >= 0; i--) {
-                    if (!ripples[i].update()) {
-                        ripples.splice(i, 1);
-                    } else {
-                        ripples[i].draw();
-                    }
-                }
-
-
-                // Duck-to-duck collision detection
-                for (let i = 0; i < ducks.length; i++) {
-                    for (let j = i + 1; j < ducks.length; j++) {
-                        const d1 = ducks[i];
-                        const d2 = ducks[j];
-                        const dx = d2.x - d1.x;
-                        const dy = d2.y - d1.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        const minDist = d1.size + d2.size;
-
-                        if (dist < minDist) {
-                            // Collision detected - bounce effect
-                            const angle = Math.atan2(dy, dx);
-                            const sin = Math.sin(angle);
-                            const cos = Math.cos(angle);
-
-                            // Separate ducks to avoid overlap
-                            const overlap = minDist - dist;
-                            const sepX = (overlap / 2) * cos;
-                            const sepY = (overlap / 2) * sin;
-                            d1.x -= sepX;
-                            d1.y -= sepY;
-                            d2.x += sepX;
-                            d2.y += sepY;
-
-                            // Exchange velocity components along collision axis
-                            const v1x = d1.vx;
-                            const v1y = d1.vy;
-                            const v2x = d2.vx;
-                            const v2y = d2.vy;
-
-                            // Project velocities onto collision normal
-                            const v1Normal = v1x * cos + v1y * sin;
-                            const v2Normal = v2x * cos + v2y * sin;
-
-                            // Only bounce if moving towards each other
-                            if (v1Normal - v2Normal > 0) {
-                                // Swap normal components (elastic collision)
-                                const newV1Normal = v2Normal;
-                                const newV2Normal = v1Normal;
-
-                                // Update velocities
-                                d1.vx += (newV1Normal - v1Normal) * cos;
-                                d1.vy += (newV1Normal - v1Normal) * sin;
-                                d2.vx += (newV2Normal - v2Normal) * cos;
-                                d2.vy += (newV2Normal - v2Normal) * sin;
-
-                                // Create ripple at collision point
-                                ripples.push(new Ripple(d1.x + dx * 0.5, d1.y + dy * 0.5));
-                            }
-                        }
-                    }
-                }
-                // Update & draw ducks
-                for (let i = ducks.length - 1; i >= 0; i--) {
-                    const shouldRemove = ducks[i].update();
-                    if (shouldRemove && ducks[i].isFalling) {
-                        ducks.splice(i, 1); // Remove ducks that have fallen off screen
-                    } else {
-                        ducks[i].draw();
-                    }
-                }
-
-                requestAnimationFrame(animate);
-            }
-            animate();
-
-            // Start with 2 ducks
-            ducks.push(new Duck(W * 0.3, H * 0.5, false));
-            ducks.push(new Duck(W * 0.7, H * 0.4, false));
-
-            // ===== Animated Wave =====
-            const wavePathElement = document.getElementById('wave-path');
-            const waveSvg = document.querySelector('.pond-waves');
-            let waveTime = 0;
-            
-            // Wave parameters for calculation
-            const waveAmplitude = 5;
-            const waveFrequency = 0.01;
-            const waveBaseY = 5;
-            const waveScale = H / 120; // SVG viewBox is 120, canvas is H
-
-            function getWaveHeightAtX(canvasX) {
-                // Convert canvas X coordinate to SVG viewBox coordinates
-                const svgX = (canvasX / W) * 1440;
-                // Calculate wave height at this X position
-                const y = waveBaseY + Math.sin(svgX * waveFrequency + waveTime) * waveAmplitude;
-                // Convert back to canvas coordinates
-                return y * waveScale;
-            }
-
-            function generateWavePath() {
-                waveTime += 0.005; // Slowed down animation
-                const points = [];
-
-                // Start at top left, go down to baseY
-                points.push(`M0,0`);
-                points.push(`L0,${waveBaseY}`);
-                
-                // Generate wave points
-                for (let x = 0; x <= 1440; x += 20) {
-                    const y = waveBaseY + Math.sin(x * waveFrequency + waveTime) * waveAmplitude;
-                    points.push(`L${x},${y}`);
-                }
-
-                // Close the path - go to bottom right, then bottom left
-                points.push(`L1440,0`);
-                points.push('Z');
-
-                return points.join(' ');
-            }
-
-            function animateWave() {
-                wavePathElement.setAttribute('d', generateWavePath());
-                requestAnimationFrame(animateWave);
-            }
-            animateWave();
-        })();
-    </script>
+  <footer class="wrap"><p>© 2026 Danya Li</p></footer>
 </body>
 </html>
